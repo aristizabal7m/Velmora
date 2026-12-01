@@ -95,7 +95,7 @@ cd apps/api && uv run pytest -q && uv run ruff check . && uv run mypy src tests
 cd apps/web && npm run typecheck && npm run lint && npm test && npm run build
 ```
 
-Estado actual verificado: 35 tests Python, 5 tests web y 7 pruebas pgTAP en verde; Ruff, mypy, oxlint, TypeScript y build sin errores.
+Estado actual verificado: 41 tests Python, 5 tests web y 7 pruebas pgTAP en verde; Ruff, mypy, oxlint, TypeScript y build sin errores.
 
 ## API
 
@@ -108,6 +108,8 @@ Estado actual verificado: 35 tests Python, 5 tests web y 7 pruebas pgTAP en verd
 | `GET` | `/api/v1/investments/mine` | Contexto del usuario autenticado (401 si no hay JWT) |
 | `GET` | `/api/v1/investments/all` | Incluye no publicadas; requiere `profiles.role = 'admin'` |
 | `GET` | `/api/v1/investments/{slug}` | Detalle de una inversión |
+| `GET` | `/api/v1/investments/{slug}/cover` | URL de portada con la familia de usuario (solo publicadas; 401 sin JWT) |
+| `GET` | `/api/v1/investments/{slug}/cover/admin` | URL de portada con la familia administrativa (incluye borradores; requiere admin) |
 | `GET` | `/api/v1/categories` | Categorías publicadas |
 | `GET` | `/api/v1/lessons` | Lecciones publicadas |
 | `POST` | `/api/v1/lessons/{id}/complete` | Guarda el progreso en `user_progress` (idempotente) y notifica observadores |
@@ -130,16 +132,23 @@ Seis patrones GoF (2 creacionales, 2 estructurales, 2 de comportamiento), con c�
 
 | Tipo | Patrón | Archivo | Caso de uso | Test | UML |
 | --- | --- | --- | --- | --- | --- |
-| Creacional | Abstract Factory | `apps/api/src/velmora/patterns/abstract_factory.py` | Familias de acceso usuario/admin: datos y storage con privilegios distintos | `test_abstract_factory_creates_two_related_products`, `test_admin_factory_requires_secret` | [Diagrama](docs/uml/patrones.md#abstract-factory-creacional) |
+| Creacional | Abstract Factory | `apps/api/src/velmora/patterns/abstract_factory.py` | Familias de acceso usuario/admin: datos y storage con privilegios distintos, consumidas juntas por `MediaService` en `/investments/{slug}/cover` | `test_abstract_factory_creates_two_related_products`, `test_admin_factory_requires_secret`, `test_media_service_uses_both_products_of_one_family`, `test_admin_family_sees_draft_cover` | [Diagrama](docs/uml/patrones.md#abstract-factory-creacional) |
 | Creacional | Builder | `apps/api/src/velmora/patterns/builder.py` | Construye `InvestmentQuery` con filtros validados e inmutables | `test_builder_accumulates_filters_without_mutating`, `test_builder_rejects_invalid_ranges` | [Diagrama](docs/uml/patrones.md#builder-creacional) |
-| Estructural | Adapter | `apps/api/src/velmora/patterns/adapter.py` | `StorageAccess` normaliza Supabase Storage frente a una fuente en memoria | `test_storage_privileges_differ_between_families` | [Diagrama](docs/uml/patrones.md#adapter-estructural) |
+| Estructural | Adapter | `apps/api/src/velmora/patterns/adapter.py` | `StorageAccess` normaliza Supabase Storage frente a una fuente en memoria; genera la URL de portada | `test_storage_privileges_differ_between_families`, `test_user_cover_uses_user_family` | [Diagrama](docs/uml/patrones.md#adapter-estructural) |
 | Estructural | Decorator | `apps/api/src/velmora/patterns/decorator.py` | Logging y caché por ámbito sobre `InvestmentRepository` | `test_cache_decorator_is_scoped_per_user` | [Diagrama](docs/uml/patrones.md#decorator-estructural) |
 | Comportamiento | Strategy | `apps/api/src/velmora/patterns/strategy.py` | Recomendación conservadora/moderada/agresiva según perfil de riesgo | `test_strategy_can_change_at_runtime`, `test_recommendations_change_with_profile` | [Diagrama](docs/uml/patrones.md#strategy-comportamiento) |
 | Comportamiento | Observer | `apps/api/src/velmora/patterns/observer.py` | `LessonCompleted` notifica progreso y actividad | `test_observer_notifies_all_subscribers`, `test_lesson_completion_notifies_observers` | [Diagrama](docs/uml/patrones.md#observer-comportamiento) |
 
 ### Abstract Factory
 
-Crea familias coherentes de acceso: `UserAccessFactory` usa el JWT del usuario y `AdminAccessFactory` la clave secreta del servidor. Así la API no decide credenciales ni privilegios en cada endpoint.
+Crea familias coherentes de acceso: `UserAccessFactory` usa el JWT del usuario y `AdminAccessFactory` la clave secreta del servidor. Cada familia produce dos productos relacionados: `DataAccess` (qué datos ve el rol) y `StorageAccess` (qué archivos puede servir). Así la API no decide credenciales ni privilegios en cada endpoint.
+
+**Uso real:** `MediaService` (`services/media.py`) es el cliente del patrón. Recibe una `AccessFactory` y usa sus dos productos juntos para resolver la portada de una inversión:
+
+1. `data_access.get_by_slug(slug)` comprueba que la inversión sea visible para ese rol: el usuario solo ve publicadas (RLS + `UserDataAccess`) y el admin también ve borradores.
+2. `storage_access.public_url("content-images", "investments/<slug>.png")` genera la URL con los privilegios del mismo rol.
+
+`MediaService` no conoce clases concretas: la inyección de dependencias le entrega `UserAccessFactory` en `/investments/{slug}/cover` y `AdminAccessFactory` en `/investments/{slug}/cover/admin`, esta última solo después de `require_admin`. Como los dos productos salen de la misma fábrica, es imposible combinar datos de admin con storage de usuario, o al revés.
 
 ### Builder
 
@@ -147,7 +156,7 @@ Crea familias coherentes de acceso: `UserAccessFactory` usa el JWT del usuario y
 
 ### Adapter
 
-`StorageAccess` ofrece una interfaz única para obtener URLs públicas. `SupabaseStorageAdapter` la implementa con Supabase Storage y `InMemoryStorageAdapter` con una fuente local para pruebas.
+`StorageAccess` ofrece una interfaz única para obtener URLs públicas. `SupabaseStorageAdapter` adapta la API del SDK (`client.storage.from_(bucket).get_public_url(path)`) a `public_url(bucket, path)`, y `InMemoryStorageAdapter` hace lo mismo con una fuente local para pruebas. Las fábricas envuelven el adaptador en `UserStorageAccess` / `AdminStorageAccess`, y `MediaService` lo usa para servir las portadas sin depender del SDK de Supabase.
 
 ### Decorator
 

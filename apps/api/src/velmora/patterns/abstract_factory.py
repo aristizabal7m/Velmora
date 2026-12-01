@@ -35,7 +35,12 @@ class UserDataAccess:
         return self._repository.list_investments(query)
 
     def get_by_slug(self, slug: str) -> Investment | None:
-        return self._repository.get_by_slug(slug)
+        # Defensa en profundidad: RLS ya oculta borradores al usuario, pero la
+        # familia de usuario lo garantiza también fuera de Supabase.
+        investment = self._repository.get_by_slug(slug)
+        if investment is None or not investment.published:
+            return None
+        return investment
 
     def list_categories(self) -> list[Category]:
         return self._repository.list_categories()

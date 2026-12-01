@@ -132,3 +132,37 @@ def test_invalid_amount_returns_422(client: TestClient) -> None:
     )
 
     assert response.status_code == 422
+
+
+def test_user_cover_uses_user_family(client: TestClient) -> None:
+    response = client.get("/api/v1/investments/cdt-bancario/cover")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["bucket"] == "content-images"
+    assert body["url"].endswith("/content-images/investments/cdt-bancario.png")
+
+
+def test_user_family_hides_draft_cover(client: TestClient) -> None:
+    response = client.get("/api/v1/investments/borrador/cover")
+
+    assert response.status_code == 404
+
+
+def test_cover_requires_authentication(anonymous_client: TestClient) -> None:
+    response = anonymous_client.get("/api/v1/investments/cdt-bancario/cover")
+
+    assert response.status_code == 401
+
+
+def test_admin_family_sees_draft_cover(admin_client: TestClient) -> None:
+    response = admin_client.get("/api/v1/investments/borrador/cover/admin")
+
+    assert response.status_code == 200
+    assert response.json()["path"] == "investments/borrador.png"
+
+
+def test_admin_cover_rejects_regular_user(client: TestClient) -> None:
+    response = client.get("/api/v1/investments/borrador/cover/admin")
+
+    assert response.status_code == 403

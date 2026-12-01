@@ -8,6 +8,7 @@ from velmora.core.security import (
 from velmora.db.clients import anonymous_client, user_client
 from velmora.domain.models import AuthenticatedUser
 from velmora.patterns.abstract_factory import (
+    AccessFactory,
     AdminAccessFactory,
     DataAccess,
     UserAccessFactory,
@@ -28,6 +29,7 @@ from velmora.repositories.supabase import (
     SupabaseProgressRepository,
 )
 from velmora.services.investments import InvestmentService
+from velmora.services.media import MediaService
 from velmora.services.profile import ProfileService
 from velmora.services.progress import ProgressService
 
@@ -50,10 +52,22 @@ def get_investment_service(
     return InvestmentService(repository)
 
 
+def get_user_access_factory(
+    user: AuthenticatedUser = Depends(get_current_user),
+) -> AccessFactory:
+    """Familia de acceso del usuario: JWT propio, RLS con auth.uid()."""
+    return UserAccessFactory(user.token)
+
+
+def get_admin_access_factory() -> AccessFactory:
+    """Familia administrativa; solo se pide tras `require_admin`."""
+    return AdminAccessFactory()
+
+
 def get_user_repository(
     user: AuthenticatedUser = Depends(get_current_user),
+    factory: AccessFactory = Depends(get_user_access_factory),
 ) -> InvestmentRepository:
-    factory = UserAccessFactory(user.token)
     return decorate(
         factory.create_data_access(), scope=f"user:{user.id}", cache=_USER_CACHE
     )
@@ -65,8 +79,10 @@ def get_user_investment_service(
     return InvestmentService(repository)
 
 
-def get_admin_data_access() -> DataAccess:
-    return AdminAccessFactory().create_data_access()
+def get_admin_data_access(
+    factory: AccessFactory = Depends(get_admin_access_factory),
+) -> DataAccess:
+    return factory.create_data_access()
 
 
 def get_admin_repository(
@@ -103,3 +119,16 @@ def get_profile_service(
     catalog: InvestmentService = Depends(get_investment_service),
 ) -> ProfileService:
     return ProfileService(profiles, progress, catalog)
+
+
+def get_user_media_service(
+    factory: AccessFactory = Depends(get_user_access_factory),
+) -> MediaService:
+    return MediaService(factory)
+
+
+def get_admin_media_service(
+    _user: AuthenticatedUser = Depends(require_admin),
+    factory: AccessFactory = Depends(get_admin_access_factory),
+) -> MediaService:
+    return MediaService(factory)
