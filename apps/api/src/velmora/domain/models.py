@@ -108,3 +108,11 @@ class MyProfile(ORMModel):
 
 class RiskProfileUpdate(BaseModel):
     risk_profile: RiskProfile
+
+
+class MediaUrl(BaseModel):
+    """URL de un archivo de Storage resuelta por una familia de acceso."""
+
+    bucket: str
+    path: str
+    url: str

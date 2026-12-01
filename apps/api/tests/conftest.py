@@ -6,9 +6,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from velmora.api.deps import (
+    get_admin_access_factory,
     get_admin_data_access,
     get_investment_service,
     get_progress_repository,
+    get_user_access_factory,
     get_user_repository,
 )
 from velmora.core.security import get_current_user, get_profile_repository
@@ -20,13 +22,48 @@ from velmora.domain.models import (
     RiskLevel,
 )
 from velmora.main import app
-from velmora.patterns.abstract_factory import AdminDataAccess
+from velmora.patterns.abstract_factory import (
+    AccessFactory,
+    AdminDataAccess,
+    AdminStorageAccess,
+    DataAccess,
+    UserDataAccess,
+    UserStorageAccess,
+)
+from velmora.patterns.adapter import InMemoryStorageAdapter, StorageAccess
+from velmora.repositories.base import InvestmentRepository
 from velmora.repositories.in_memory import (
     InMemoryInvestmentRepository,
     InMemoryProfileRepository,
     InMemoryProgressRepository,
 )
 from velmora.services.investments import InvestmentService
+
+
+class InMemoryUserAccessFactory(AccessFactory):
+    """Misma familia que UserAccessFactory, sin Supabase."""
+
+    def __init__(self, repository: InvestmentRepository) -> None:
+        self._repository = repository
+
+    def create_data_access(self) -> DataAccess:
+        return UserDataAccess(self._repository)
+
+    def create_storage_access(self) -> StorageAccess:
+        return UserStorageAccess(InMemoryStorageAdapter())
+
+
+class InMemoryAdminAccessFactory(AccessFactory):
+    """Misma familia que AdminAccessFactory, sin clave secreta."""
+
+    def __init__(self, repository: InvestmentRepository) -> None:
+        self._repository = repository
+
+    def create_data_access(self) -> DataAccess:
+        return AdminDataAccess(self._repository)
+
+    def create_storage_access(self) -> StorageAccess:
+        return AdminStorageAccess(InMemoryStorageAdapter())
 
 
 @pytest.fixture
@@ -128,6 +165,9 @@ def client(
     app.dependency_overrides[get_current_user] = lambda: user
     app.dependency_overrides[get_profile_repository] = lambda: profile_repository
     app.dependency_overrides[get_progress_repository] = lambda: progress_repository
+    app.dependency_overrides[get_user_access_factory] = (
+        lambda: InMemoryUserAccessFactory(repository)
+    )
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
@@ -142,6 +182,9 @@ def admin_client(
     )
     app.dependency_overrides[get_admin_data_access] = lambda: AdminDataAccess(
         repository
+    )
+    app.dependency_overrides[get_admin_access_factory] = (
+        lambda: InMemoryAdminAccessFactory(repository)
     )
     app.dependency_overrides[get_current_user] = lambda: user
     app.dependency_overrides[get_profile_repository] = (

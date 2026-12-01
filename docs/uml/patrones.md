@@ -40,11 +40,22 @@ classDiagram
     DataAccess <|.. AdminDataAccess
     StorageAccess <|.. UserStorageAccess
     StorageAccess <|.. AdminStorageAccess
+    class MediaService {
+        -data: DataAccess
+        -storage: StorageAccess
+        +investment_cover(slug) MediaUrl
+    }
+
     UserAccessFactory ..> UserDataAccess : crea
     UserAccessFactory ..> UserStorageAccess : crea
     AdminAccessFactory ..> AdminDataAccess : crea
     AdminAccessFactory ..> AdminStorageAccess : crea
+    MediaService --> AccessFactory : usa
+    MediaService --> DataAccess
+    MediaService --> StorageAccess
 ```
+
+`MediaService` es el cliente: solo conoce `AccessFactory`, `DataAccess` y `StorageAccess`. Los endpoints `/investments/{slug}/cover` (familia usuario) y `/investments/{slug}/cover/admin` (familia admin) le inyectan la fábrica concreta.
 
 La fábrica de usuario propaga el JWT del solicitante a PostgREST, por lo que RLS se evalúa con su identidad. La fábrica administrativa exige la clave secreta del servidor y no puede ser seleccionada por el cliente.
 
@@ -94,10 +105,19 @@ classDiagram
         -storage: StorageAccess
         +public_url(bucket, path) str
     }
+    class SupabaseStorage {
+        <<SDK externo>>
+        +from_(bucket).get_public_url(path)
+    }
+    class MediaService {
+        +investment_cover(slug) MediaUrl
+    }
 
     StorageAccess <|.. SupabaseStorageAdapter
     StorageAccess <|.. InMemoryStorageAdapter
+    SupabaseStorageAdapter --> SupabaseStorage : adapta
     UserStorageAccess o-- StorageAccess : envuelve
+    MediaService --> StorageAccess : usa
 ```
 
 El adaptador normaliza la API de Storage de Supabase frente a una interfaz simple, permite sustituirla por una implementación en memoria en tests y evita acoplar el servicio al SDK.

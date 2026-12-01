@@ -181,3 +181,38 @@ def test_observer_notifies_all_subscribers() -> None:
 
     assert progress.events == [event]
     assert str(event.lesson_id) in activity.messages[0]
+
+
+def test_media_service_uses_both_products_of_one_family() -> None:
+    from velmora.services.media import MediaService
+
+    draft = Investment(
+        id=uuid4(),
+        name="Borrador",
+        slug="borrador",
+        summary="Sin publicar",
+        minimum_amount=Decimal("1"),
+        risk_level=RiskLevel.BAJO,
+        published=False,
+        disclaimer="No garantiza rendimientos.",
+    )
+    repository = InMemoryInvestmentRepository([draft])
+
+    class UserFamily(AccessFactory):
+        def create_data_access(self) -> DataAccess:
+            return UserDataAccess(repository)
+
+        def create_storage_access(self) -> StorageAccess:
+            return UserStorageAccess(InMemoryStorageAdapter())
+
+    class AdminFamily(AccessFactory):
+        def create_data_access(self) -> DataAccess:
+            return AdminDataAccess(repository)
+
+        def create_storage_access(self) -> StorageAccess:
+            return AdminStorageAccess(InMemoryStorageAdapter())
+
+    assert MediaService(UserFamily()).investment_cover("borrador") is None
+    cover = MediaService(AdminFamily()).investment_cover("borrador")
+    assert cover is not None
+    assert cover.url.endswith("/content-images/investments/borrador.png")
