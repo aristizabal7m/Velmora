@@ -45,6 +45,15 @@ class InvestmentQueryBuilder:
             ),
         )
 
+    def with_max_horizon(self, months: int) -> "InvestmentQueryBuilder":
+        """Solo alternativas cuyo plazo orientativo cabe en la meta del usuario."""
+        if months <= 0:
+            raise ValidationError("El plazo debe ser de al menos un mes")
+        return replace(
+            self,
+            _query=self._query.model_copy(update={"max_horizon_months": months}),
+        )
+
     def including_unpublished(self) -> "InvestmentQueryBuilder":
         return replace(
             self,

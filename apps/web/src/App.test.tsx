@@ -76,21 +76,21 @@ describe('App', () => {
     })
   })
 
-  it('no consulta la API si el mínimo supera al máximo', async () => {
+  it('envía el presupuesto y el plazo como max_amount y max_horizon', async () => {
     render(<App />)
     await screen.findByText('CDT bancario')
-    vi.mocked(getInvestments).mockClear()
 
-    fireEvent.change(screen.getByLabelText('Monto mínimo (COP)'), {
-      target: { value: '500' },
+    fireEvent.change(screen.getByLabelText('¿Cuánto quieres invertir? (COP)'), {
+      target: { value: '1000000' },
     })
-    fireEvent.change(screen.getByLabelText('Monto máximo (COP)'), {
-      target: { value: '100' },
+    fireEvent.change(screen.getByLabelText('¿En cuánto tiempo necesitas el dinero?'), {
+      target: { value: '12' },
     })
 
-    expect(
-      await screen.findByText('El monto mínimo no puede superar el máximo.'),
-    ).toBeInTheDocument()
-    expect(getInvestments).not.toHaveBeenCalled()
+    await waitFor(() => {
+      expect(getInvestments).toHaveBeenCalledWith(
+        expect.objectContaining({ budget: '1000000', horizon: '12' }),
+      )
+    })
   })
 })

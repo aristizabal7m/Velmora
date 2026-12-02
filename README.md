@@ -95,14 +95,14 @@ cd apps/api && uv run pytest -q && uv run ruff check . && uv run mypy src tests
 cd apps/web && npm run typecheck && npm run lint && npm test && npm run build
 ```
 
-Estado actual verificado: 46 tests Python, 7 tests web y 7 pruebas pgTAP en verde; Ruff, mypy, oxlint, TypeScript y build sin errores.
+Estado actual verificado: 51 tests Python, 7 tests web y 7 pruebas pgTAP en verde; Ruff, mypy, oxlint, TypeScript y build sin errores.
 
 ## API
 
 | Método | Ruta | Descripción |
 | --- | --- | --- |
 | `GET` | `/health` | Estado del servicio y entorno |
-| `GET` | `/api/v1/investments` | Inversiones publicadas con filtros `risk`, `category`, `min_amount`, `max_amount` |
+| `GET` | `/api/v1/investments` | Inversiones publicadas con filtros `risk`, `category`, `min_amount`, `max_amount` (sobre la inversión mínima) y `max_horizon` (meses) |
 | `GET` | `/api/v1/investments/recommendations` | Recomendaciones por `profile` |
 | `GET` | `/api/v1/investments/recommendations/me` | Recomendaciones según el perfil de riesgo guardado (409 si no hay) |
 | `GET` | `/api/v1/investments/mine` | Contexto del usuario autenticado (401 si no hay JWT) |
@@ -142,11 +142,12 @@ Seis lecciones en orden, cada una con su página (`/lecciones/<slug>`), contenid
 
 ### Ficha de cada inversión
 
-`/inversiones/<slug>` muestra cómo funciona el producto, ventajas y desventajas, liquidez, quién la vigila y un enlace a la lección relacionada. Debajo aparece la **guía del tipo de inversión** (CDT, FIC, capital privado, acciones, TES o criptoactivos): qué es, cómo funciona paso a paso, un ejemplo con números, para quién es, riesgos, cómo empezar y preguntas frecuentes. La guía vive en `categories.content` (Markdown), así que sirve para cualquier producto de ese tipo. Con sesión iniciada, la portada se pide a `/investments/{slug}/cover`, que usa la familia de acceso del usuario (Abstract Factory + Adapter); si el archivo `content-images/investments/<slug>.png` no existe, la imagen se oculta.
+`/inversiones/<slug>` muestra cómo funciona el producto, ventajas y desventajas, liquidez, quién la vigila y un enlace a la lección relacionada. Debajo aparece la **guía del tipo de inversión** (CDT, FIC, renta fija privada, inmobiliario, capital privado, acciones, TES o criptoactivos): qué es, cómo funciona paso a paso, un ejemplo con números, para quién es, riesgos, cómo empezar y preguntas frecuentes. La guía vive en `categories.content` (Markdown), así que sirve para cualquier producto de ese tipo. Con sesión iniciada, la portada se pide a `/investments/{slug}/cover`, que usa la familia de acceso del usuario (Abstract Factory + Adapter); si el archivo `content-images/investments/<slug>.png` no existe, la imagen se oculta.
 
 ### Datos
 
 - La migración `20261202000001_rich_content.sql` agrega a `lessons` las columnas `summary`, `position`, `reading_minutes` y `quiz` (`jsonb`), y a `investments` las columnas `how_it_works`, `pros`, `cons`, `liquidity`, `regulator` y `lesson_slug`.
+- El catálogo tiene **9 inversiones, 3 por nivel de riesgo** (bajo: CDT, FIC conservador, TES; medio: FIC balanceado, bonos corporativos, FIC inmobiliario; alto: acciones, capital privado, criptoactivos) y **8 tipos** con guía. Así cada perfil de la Strategy recomienda primero su propio nivel.
 - La migración `20261203000001_category_guides.sql` agrega `content` (Markdown) a `categories`.
 - `supabase/seed.sql` carga el contenido con `on conflict (slug) do update`, así que se puede volver a ejecutar sobre una base existente.
 - En el proyecto remoto: `./node_modules/.bin/supabase db push` para las migraciones y después ejecutar `supabase/seed.sql` en el SQL editor.
@@ -164,7 +165,7 @@ Seis patrones GoF (2 creacionales, 2 estructurales, 2 de comportamiento), con c�
 | Tipo | Patrón | Archivo | Caso de uso | Test | UML |
 | --- | --- | --- | --- | --- | --- |
 | Creacional | Abstract Factory | `apps/api/src/velmora/patterns/abstract_factory.py` | Familias de acceso usuario/admin: datos y storage con privilegios distintos, consumidas juntas por `MediaService` en `/investments/{slug}/cover` | `test_abstract_factory_creates_two_related_products`, `test_admin_factory_requires_secret`, `test_media_service_uses_both_products_of_one_family`, `test_admin_family_sees_draft_cover` | [Diagrama](docs/uml/patrones.md#abstract-factory-creacional) |
-| Creacional | Builder | `apps/api/src/velmora/patterns/builder.py` | Construye `InvestmentQuery` con filtros validados e inmutables | `test_builder_accumulates_filters_without_mutating`, `test_builder_rejects_invalid_ranges` | [Diagrama](docs/uml/patrones.md#builder-creacional) |
+| Creacional | Builder | `apps/api/src/velmora/patterns/builder.py` | Construye `InvestmentQuery` con filtros validados e inmutables | `test_builder_accumulates_filters_without_mutating`, `test_builder_rejects_invalid_ranges`, `test_builder_adds_horizon_without_touching_other_filters` | [Diagrama](docs/uml/patrones.md#builder-creacional) |
 | Estructural | Adapter | `apps/api/src/velmora/patterns/adapter.py` | `StorageAccess` normaliza Supabase Storage frente a una fuente en memoria; genera la URL de portada | `test_storage_privileges_differ_between_families`, `test_user_cover_uses_user_family` | [Diagrama](docs/uml/patrones.md#adapter-estructural) |
 | Estructural | Decorator | `apps/api/src/velmora/patterns/decorator.py` | Logging y caché por ámbito sobre `InvestmentRepository` | `test_cache_decorator_is_scoped_per_user` | [Diagrama](docs/uml/patrones.md#decorator-estructural) |
 | Comportamiento | Strategy | `apps/api/src/velmora/patterns/strategy.py` | Recomendación conservadora/moderada/agresiva según perfil de riesgo | `test_strategy_can_change_at_runtime`, `test_recommendations_change_with_profile` | [Diagrama](docs/uml/patrones.md#strategy-comportamiento) |
@@ -183,7 +184,16 @@ Crea familias coherentes de acceso: `UserAccessFactory` usa el JWT del usuario y
 
 ### Builder
 
-`InvestmentQueryBuilder` construye filtros de inversión paso a paso, valida montos y rangos, y devuelve un `InvestmentQuery` inmutable. Centraliza las reglas de filtrado sin crear objetos a medias.
+`InvestmentQueryBuilder` construye filtros de inversión paso a paso, valida montos, rangos y plazos, y devuelve un `InvestmentQuery` inmutable. Centraliza las reglas de filtrado sin crear objetos a medias.
+
+En la web, los filtros responden a las dos preguntas de quien invierte:
+
+| Pregunta en pantalla | Parámetro | Paso del Builder | Regla |
+| --- | --- | --- | --- |
+| ¿Cuánto quieres invertir? | `max_amount` | `with_max_amount()` | Muestra lo que pide una inversión mínima menor o igual al monto |
+| ¿En cuánto tiempo necesitas el dinero? | `max_horizon` | `with_max_horizon()` | Oculta lo que tiene un plazo orientativo más largo; el plazo debe ser de al menos 1 mes |
+
+`min_amount` se conserva en la API (con la validación mínimo ≤ máximo) para búsquedas por rango, pero no se muestra en la web porque confundía la inversión mínima del producto con el dinero del usuario.
 
 ### Adapter
 

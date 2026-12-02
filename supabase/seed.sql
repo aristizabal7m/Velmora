@@ -377,6 +377,145 @@ Caídas de más del 50 % ya han ocurrido varias veces, incluso en los criptoacti
 
 **¿Si la plataforma quiebra, recupero mi dinero?** No hay garantía: no existe un seguro como el de Fogafín.$g$,
   true
+),
+(
+  'Renta fija privada', 'renta-fija-privada', 'Bonos emitidos por empresas y entidades financieras.',
+  $g$## ¿Qué son los bonos corporativos?
+
+Un **bono corporativo** es un título de deuda que emite una **empresa** (o un banco) para financiarse: construir una planta, abrir tiendas o refinanciar deudas. Al comprarlo **le prestas dinero a esa empresa**, que se compromete a pagarte intereses (cupones) y a devolverte el capital en una fecha fija.
+
+Funciona como un TES, pero el deudor es una empresa y no el Estado. Por eso **paga más**: compensa la posibilidad de que la empresa no pueda pagar.
+
+## ¿Cómo funcionan?
+
+- Cada bono tiene un **valor nominal**, una **tasa cupón**, una **periodicidad de pago** y una **fecha de vencimiento**.
+- La emisión se ofrece primero en el **mercado primario**, normalmente mediante una subasta en la bolsa.
+- Después se puede comprar y vender en el **mercado secundario**, a un precio que cambia con las tasas de interés y con la situación de la empresa.
+
+## La calificación de riesgo
+
+Antes de emitir, una **sociedad calificadora de valores** vigilada por la Superintendencia Financiera evalúa la capacidad de pago de la empresa:
+
+| Calificación | Qué significa |
+| --- | --- |
+| AAA | Capacidad de pago muy alta |
+| AA | Capacidad alta |
+| A | Capacidad buena, más sensible a cambios en la economía |
+| BBB | Capacidad suficiente; es el último escalón del "grado de inversión" |
+| BB o menor | Especulativo: más rentabilidad, mucho más riesgo |
+
+A peor calificación, mayor tasa ofrece el bono.
+
+## Un ejemplo con números
+
+Comparas dos inversiones a 3 años:
+
+| Inversión | Emisor | Tasa cupón anual |
+| --- | --- | --- |
+| TES | Gobierno Nacional | 10 % |
+| Bono corporativo AA | Una empresa de servicios | 12 % |
+
+Con **$10.000.000** en el bono recibes unos **$1.200.000 al año** en cupones (antes de retención en la fuente), $200.000 más que con el TES. Esa diferencia, llamada **margen o spread**, es el pago por asumir el riesgo de la empresa. Si la empresa entra en problemas, el precio del bono cae y, en el peor caso, podrías no recuperar todo el capital.
+
+## Tipos de bonos
+
+- **Tasa fija:** el cupón no cambia.
+- **Indexados:** pagan el IPC o el IBR más unos puntos.
+- **Bonos temáticos:** verdes, sociales o sostenibles, cuyo dinero se destina a proyectos con ese fin.
+
+## ¿Para quién es?
+
+- Perfiles **moderados** que buscan más rentabilidad que un CDT o un TES.
+- Plazos de **2 a 5 años** o más.
+- Como parte de la renta fija de un portafolio, repartida entre varios emisores.
+
+## Riesgos que debes conocer
+
+- **Riesgo de crédito:** que la empresa no pague. Es el riesgo principal.
+- **Riesgo de tasa de interés:** si las tasas suben, el precio del bono baja.
+- **Liquidez:** muchos bonos se negocian poco; venderlos antes del vencimiento puede tomar tiempo o exigir un descuento.
+- **Sin seguro de depósitos:** a diferencia del CDT, no los cubre Fogafín.
+
+## Cómo empezar
+
+1. Directamente, a través de una **sociedad comisionista de bolsa**, en una subasta o en el mercado secundario.
+2. De forma indirecta y más diversificada, con un **fondo de inversión colectiva de renta fija** que compre bonos de muchas empresas.
+3. Revisa siempre la **calificación**, el plazo, la tasa y el prospecto de la emisión.
+
+## Preguntas frecuentes
+
+**¿Un bono es lo mismo que una acción?** No. Con el bono eres **acreedor** (te deben dinero); con la acción eres **socio**. Si la empresa liquida, los acreedores cobran antes que los socios.
+
+**¿Es más seguro que una acción?** En general sí, porque los pagos están pactados. Pero no es tan seguro como un TES o un CDT con seguro de Fogafín.$g$,
+  true
+),
+(
+  'Inversión inmobiliaria', 'inmobiliario', 'Fondos y títulos que invierten en inmuebles que generan renta.',
+  $g$## ¿Qué es invertir en inmuebles sin comprar uno?
+
+Comprar un apartamento para arrendar exige mucho dinero, trámites y tiempo. Los **vehículos de inversión inmobiliaria** permiten participar en ese negocio con montos mucho menores: varias personas aportan dinero y un administrador profesional compra y gestiona **inmuebles que generan renta**, como oficinas, bodegas, locales comerciales o centros comerciales.
+
+## ¿Cómo se gana?
+
+1. **Rentas:** los arriendos que pagan los inquilinos, que se reparten o se reinvierten.
+2. **Valorización:** el aumento del valor de los inmuebles con el tiempo.
+
+## Vehículos disponibles en Colombia
+
+| Vehículo | Cómo funciona | Liquidez |
+| --- | --- | --- |
+| FIC inmobiliario | Fondo administrado por una fiduciaria o comisionista | Retiros con preaviso o en fechas definidas |
+| Títulos inmobiliarios en bolsa | Participaciones en un patrimonio de inmuebles que se negocian en la bolsa | Depende de cuánto se negocien |
+| Fondo de capital privado inmobiliario | Proyectos de construcción o desarrollo | Muy baja, hasta el final del fondo |
+
+## Un ejemplo con números
+
+Inviertes **$2.000.000** en un FIC inmobiliario. En un año típico, de forma ilustrativa:
+
+| Fuente | Rentabilidad aproximada | En pesos |
+| --- | --- | --- |
+| Rentas (arriendos) | 6 % | $120.000 |
+| Valorización de los inmuebles | 3 % | $60.000 |
+| Total antes de comisiones | 9 % | $180.000 |
+
+En un mal año, por ejemplo con locales desocupados o una caída en el valor de los inmuebles, el resultado puede ser mucho menor o incluso negativo.
+
+## Frente a comprar un inmueble
+
+| | Comprar un apartamento | Fondo inmobiliario |
+| --- | --- | --- |
+| Monto | Muy alto | Desde montos bajos |
+| Diversificación | Un solo inmueble | Muchos inmuebles e inquilinos |
+| Gestión | Tú buscas inquilinos y haces reparaciones | La hace el administrador |
+| Liquidez | Vender puede tardar meses | Retiros con reglas definidas |
+| Control | Total | Ninguno sobre qué se compra |
+
+## ¿Para quién es?
+
+- Perfiles **moderados** con horizonte de **3 años o más**.
+- Quien quiere ingresos por arriendos sin administrar un inmueble.
+- Para diversificar más allá de la renta fija y las acciones.
+
+## Riesgos que debes conocer
+
+- **Vacancia:** inmuebles sin arrendar dejan de generar renta.
+- **Ciclo económico:** en crisis, los inquilinos negocian arriendos más bajos o se van.
+- **Tasas de interés:** cuando suben, los inmuebles tienden a valer menos.
+- **Liquidez limitada:** muchos fondos exigen preaviso o solo permiten retiros en ciertas fechas.
+- **Valoración por avalúos:** el valor se estima periódicamente, no cada día como una acción.
+
+## Cómo empezar
+
+1. Busca FIC inmobiliarios en fiduciarias y comisionistas vigiladas por la Superintendencia Financiera.
+2. Lee el **reglamento**: cómo y cuándo se puede retirar, qué comisión se cobra y en qué inmuebles invierte.
+3. Revisa la **ficha técnica**: ocupación de los inmuebles, rentabilidad de varios años y concentración por inquilino.
+
+## Preguntas frecuentes
+
+**¿Recibo arriendos cada mes?** Depende del vehículo: algunos reparten rendimientos periódicamente y otros los reinvierten en el valor de la unidad.
+
+**¿Es más seguro que una acción?** Suele ser menos volátil, pero no está garantizado y su liquidez es menor.$g$,
+  true
 )
 on conflict (slug) do update set
   name = excluded.name,
@@ -507,6 +646,63 @@ from (
       'Alta en plataformas grandes, aunque el precio al vender puede ser muy distinto al de compra.',
       'Sin vigilancia como valor; la Superintendencia Financiera advierte sobre sus riesgos',
       'comparar-alternativas'
+    ),
+    (
+      'fic', 'FIC moderado (balanceado)', 'fic-moderado',
+      'Fondo que combina renta fija y acciones.',
+      200000, 'medio', 24,
+      $t$Es un fondo de inversión colectiva con una política balanceada: invierte una parte en renta fija (CDT, TES y bonos) y otra en acciones locales o internacionales. La renta fija aporta estabilidad y las acciones, potencial de crecimiento. El valor de tu unidad sube y baja más que en un fondo conservador, pero mucho menos que en un fondo solo de acciones.$t$,
+      array[
+        'Diversificación entre renta fija y acciones en un solo producto',
+        'Más potencial de rentabilidad que un fondo conservador',
+        'Gestión profesional y montos de entrada bajos'
+      ],
+      array[
+        'Puede tener meses con rentabilidad negativa',
+        'Cobra comisión de administración',
+        'Sin seguro de depósitos de Fogafín'
+      ],
+      'Media: muchos permiten retiros en pocos días; algunos tienen pacto de permanencia.',
+      'Superintendencia Financiera de Colombia',
+      'riesgo-y-rentabilidad'
+    ),
+    (
+      'renta-fija-privada', 'Bonos corporativos', 'bonos-corporativos',
+      'Deuda de empresas con cupones periódicos.',
+      1000000, 'medio', 36,
+      $t$Compras deuda emitida por una empresa o un banco. A cambio recibes intereses periódicos (cupones) y, al vencimiento, la devolución del capital. Como el deudor es una empresa y no el Estado, la tasa es mayor que la de un TES; el riesgo depende de su calificación crediticia, que va de AAA (la más alta) hacia abajo.$t$,
+      array[
+        'Pagan más que los TES y muchos CDT',
+        'Ingresos periódicos conocidos',
+        'La calificación de riesgo ayuda a comparar emisores'
+      ],
+      array[
+        'Si la empresa tiene problemas, puede no pagar',
+        'Venderlos antes del vencimiento puede exigir un descuento',
+        'Requieren una comisionista de bolsa'
+      ],
+      'Media a baja: el mercado secundario de muchos bonos es poco profundo.',
+      'Superintendencia Financiera de Colombia; sociedades calificadoras de valores',
+      'tipos-de-inversion'
+    ),
+    (
+      'inmobiliario', 'FIC inmobiliario', 'fic-inmobiliario',
+      'Fondo que invierte en inmuebles que generan arriendos.',
+      1000000, 'medio', 60,
+      $t$Un fondo administrado por una fiduciaria o comisionista compra inmuebles que generan renta, como oficinas, bodegas o locales, y cobra los arriendos. Tu dinero se convierte en unidades del fondo, cuyo valor refleja las rentas recibidas y la valorización de los inmuebles, que se estima con avalúos periódicos.$t$,
+      array[
+        'Ingresos por arriendos sin administrar un inmueble',
+        'Diversificación entre muchos inmuebles e inquilinos',
+        'Montos de entrada mucho menores que comprar un inmueble'
+      ],
+      array[
+        'Los retiros suelen requerir preaviso o fechas definidas',
+        'Inmuebles desocupados reducen la rentabilidad',
+        'Su valor depende de avalúos y del ciclo económico'
+      ],
+      'Baja a media: retiros con preaviso o en ventanas definidas por el reglamento.',
+      'Superintendencia Financiera de Colombia',
+      'liquidez-y-plazo'
     )
 ) as v(
   category_slug, name, slug, summary, minimum_amount, risk_level, horizon_months,
@@ -636,7 +832,8 @@ Más volatilidad no significa que vayas a perder, pero sí que el camino será m
 | --- | --- | --- | --- |
 | Cuenta de ahorros | Muy bajo | Muy baja | Inmediato |
 | CDT | Bajo | Baja a media | 3 a 12 meses |
-| TES y FIC conservador | Bajo a medio | Media | 1 a 3 años |
+| TES y FIC conservador | Bajo | Baja a media | 1 a 3 años |
+| FIC balanceado, bonos corporativos y FIC inmobiliario | Medio | Media | 2 a 5 años |
 | Acciones | Alto | Alta, no garantizada | Más de 3 años |
 | Fondos de capital privado | Alto | Alta, no garantizada | Más de 5 años |
 | Criptoactivos | Muy alto | Muy incierta | Solo dinero que puedas perder |
@@ -696,7 +893,7 @@ Al completar esta lección podrás elegir tu perfil en VELMORA y recibir sugeren
 (
   'Tipos de inversión en Colombia',
   'tipos-de-inversion',
-  'CDT, fondos de inversión colectiva, TES, acciones, fondos de capital privado y criptoactivos: cómo funciona cada uno.',
+  'CDT, fondos, TES, bonos corporativos, inmobiliario, acciones, capital privado y criptoactivos: cómo funciona cada uno.',
   3, 9,
   $md$En Colombia hay alternativas para casi cualquier monto y perfil. Conocer cómo funciona cada una te ayuda a elegir con criterio y no solo por la rentabilidad que anuncian.
 
@@ -720,6 +917,20 @@ Son bonos que emite el Gobierno Nacional. Le prestas al Estado y recibes interes
 
 - **Para quién:** perfiles conservadores o moderados con plazos de uno o más años.
 - **A tener en cuenta:** si los vendes antes del vencimiento, el precio depende de las tasas de interés del momento.
+
+## Bonos corporativos (renta fija privada)
+
+Le prestas dinero a una empresa a cambio de intereses periódicos. Pagan más que los TES porque existe la posibilidad de que la empresa no pague; su **calificación de riesgo** (AAA, AA, A…) ayuda a medirlo.
+
+- **Para quién:** perfiles moderados con plazos de 2 a 5 años.
+- **A tener en cuenta:** no tienen seguro de Fogafín y venderlos antes del vencimiento puede exigir un descuento.
+
+## Fondos inmobiliarios
+
+Varios inversionistas aportan dinero para comprar inmuebles que generan arriendos, como oficinas, bodegas o locales.
+
+- **Para quién:** perfiles moderados que buscan rentas sin administrar un inmueble.
+- **A tener en cuenta:** los retiros suelen requerir preaviso y el valor depende de la ocupación y de los avalúos.
 
 ## Acciones
 
@@ -749,6 +960,8 @@ Activos digitales como bitcoin, que funcionan en redes descentralizadas.
 | CDT | Bajo | Baja hasta el vencimiento | Bajo a medio |
 | FIC conservador | Bajo | Alta en fondos abiertos | Bajo |
 | TES | Bajo a medio | Media | Medio |
+| Bonos corporativos | Medio | Media a baja | Medio |
+| FIC inmobiliario | Medio | Baja a media | Medio |
 | Acciones | Alto | Alta en acciones muy negociadas | Bajo |
 | FCP | Alto | Muy baja | Muy alto |
 | Criptoactivos | Muy alto | Alta, con precio incierto | Muy bajo |

@@ -216,3 +216,17 @@ def test_media_service_uses_both_products_of_one_family() -> None:
     cover = MediaService(AdminFamily()).investment_cover("borrador")
     assert cover is not None
     assert cover.url.endswith("/content-images/investments/borrador.png")
+
+
+def test_builder_adds_horizon_without_touching_other_filters() -> None:
+    base = InvestmentQueryBuilder().with_risk("bajo")
+    query = base.with_max_horizon(12).build()
+
+    assert query.max_horizon_months == 12
+    assert query.risk_level == RiskLevel.BAJO
+    assert base.build().max_horizon_months is None
+
+
+def test_builder_rejects_non_positive_horizon() -> None:
+    with pytest.raises(ValidationError):
+        InvestmentQueryBuilder().with_max_horizon(0)

@@ -104,6 +104,7 @@ class InvestmentQuery(ORMModel):
     category_slug: str | None = None
     min_amount: Decimal | None = None
     max_amount: Decimal | None = None
+    max_horizon_months: int | None = None
     published_only: bool = True
 
 

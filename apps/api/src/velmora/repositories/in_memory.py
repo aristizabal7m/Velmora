@@ -56,6 +56,11 @@ class InMemoryInvestmentRepository(InvestmentRepository):
                 query.max_amount is None
                 or investment.minimum_amount <= query.max_amount
             )
+            and (
+                query.max_horizon_months is None
+                or investment.horizon_months is None
+                or investment.horizon_months <= query.max_horizon_months
+            )
         ]
 
     def get_by_slug(self, slug: str) -> Investment | None:

@@ -34,6 +34,12 @@ class SupabaseInvestmentRepository(InvestmentRepository):
             request = request.gte("minimum_amount", str(query.min_amount))
         if query.max_amount is not None:
             request = request.lte("minimum_amount", str(query.max_amount))
+        if query.max_horizon_months is not None:
+            # Las alternativas sin plazo definido no se descartan.
+            request = request.or_(
+                f"horizon_months.lte.{query.max_horizon_months},"
+                "horizon_months.is.null"
+            )
         if query.category_slug is not None:
             categories = self._client.table("categories").select("id").eq(
                 "slug", query.category_slug
