@@ -13,6 +13,7 @@ export interface Category {
   slug: string
   description: string | null
   published: boolean
+  content: string
 }
 
 export interface Investment {

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import { getInvestment, getInvestmentCover } from '../lib/api'
-import type { Investment } from '../types/api'
+import { Markdown } from '../components/Markdown'
+import { getCategories, getInvestment, getInvestmentCover } from '../lib/api'
+import type { Category, Investment } from '../types/api'
 
 const formatter = new Intl.NumberFormat('es-CO', {
   style: 'currency',
@@ -17,6 +18,7 @@ export function InvestmentDetailPage() {
   const [error, setError] = useState<string | null>(null)
   const [coverUrl, setCoverUrl] = useState<string | null>(null)
   const [coverFailed, setCoverFailed] = useState(false)
+  const [categories, setCategories] = useState<Category[]>([])
 
   useEffect(() => {
     let active = true
@@ -31,6 +33,20 @@ export function InvestmentDetailPage() {
       active = false
     }
   }, [slug])
+
+  useEffect(() => {
+    let active = true
+    getCategories()
+      .then((data) => {
+        if (active) setCategories(data)
+      })
+      .catch(() => {
+        // Sin guía del tipo: la ficha del producto se muestra igual.
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   // La portada sale de la familia de acceso del usuario (Abstract Factory):
   // solo se pide con sesión iniciada y se oculta si el archivo no existe.
@@ -69,6 +85,7 @@ export function InvestmentDetailPage() {
   }
 
   const showCover = token !== null && coverUrl !== null && !coverFailed
+  const category = categories.find((item) => item.id === investment.category_id) ?? null
 
   return (
     <main className="main-content investment-page">
@@ -107,9 +124,15 @@ export function InvestmentDetailPage() {
         )}
       </dl>
 
+      {category && (
+        <p className="category-tag">
+          Tipo de inversión: <strong>{category.name}</strong>
+        </p>
+      )}
+
       {investment.how_it_works && (
         <section>
-          <h2>Cómo funciona</h2>
+          <h2>Cómo funciona este producto</h2>
           <p>{investment.how_it_works}</p>
         </section>
       )}
@@ -149,6 +172,15 @@ export function InvestmentDetailPage() {
           </div>
         )}
       </dl>
+
+      {category && category.content && (
+        <section className="type-guide" aria-labelledby="type-guide-title">
+          <p className="eyebrow" id="type-guide-title">
+            Guía del tipo de inversión · {category.name}
+          </p>
+          <Markdown>{category.content}</Markdown>
+        </section>
+      )}
 
       {investment.lesson_slug && (
         <p className="related-lesson">

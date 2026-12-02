@@ -69,7 +69,13 @@ class InMemoryAdminAccessFactory(AccessFactory):
 
 @pytest.fixture
 def category() -> Category:
-    return Category(id=uuid4(), name="CDT", slug="cdt", published=True)
+    return Category(
+        id=uuid4(),
+        name="CDT",
+        slug="cdt",
+        published=True,
+        content="## ¿Qué es un CDT?\n\nUn depósito a plazo fijo.",
+    )
 
 
 @pytest.fixture

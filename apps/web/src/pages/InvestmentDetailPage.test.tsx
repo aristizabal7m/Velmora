@@ -2,12 +2,13 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { InvestmentDetailPage } from './InvestmentDetailPage'
-import { getInvestment, getInvestmentCover } from '../lib/api'
+import { getCategories, getInvestment, getInvestmentCover } from '../lib/api'
 import type { Investment } from '../types/api'
 
 vi.mock('../lib/api', () => ({
   getInvestment: vi.fn(),
   getInvestmentCover: vi.fn(),
+  getCategories: vi.fn(),
 }))
 
 vi.mock('../hooks/useAuth', () => ({
@@ -22,7 +23,7 @@ const investment: Investment = {
   minimum_amount: '1000000',
   risk_level: 'bajo',
   horizon_months: 12,
-  category_id: null,
+  category_id: 'cat-cdt',
   published: true,
   disclaimer: 'No garantiza rendimientos.',
   how_it_works: 'Le prestas tu dinero a un banco durante un plazo fijo.',
@@ -41,6 +42,16 @@ describe('Detalle de inversión', () => {
 
   it('muestra la ficha educativa y enlaza la lección relacionada', async () => {
     vi.mocked(getInvestment).mockResolvedValue(investment)
+    vi.mocked(getCategories).mockResolvedValue([
+      {
+        id: 'cat-cdt',
+        name: 'Depósitos a término fijo',
+        slug: 'cdt',
+        description: null,
+        published: true,
+        content: '## ¿Qué es un CDT?\n\nUn acuerdo con un banco a plazo fijo.',
+      },
+    ])
     render(
       <MemoryRouter initialEntries={['/inversiones/cdt-bancario']}>
         <Routes>
@@ -51,6 +62,7 @@ describe('Detalle de inversión', () => {
 
     expect(await screen.findByRole('heading', { name: 'CDT bancario' })).toBeInTheDocument()
     expect(screen.getByText(/Le prestas tu dinero/)).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: '¿Qué es un CDT?' })).toBeInTheDocument()
     expect(screen.getByText('Sabes cuánto vas a ganar')).toBeInTheDocument()
     expect(screen.getByText('No puedes retirar antes')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Lee la lección relacionada' })).toHaveAttribute(
