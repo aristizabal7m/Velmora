@@ -60,6 +60,11 @@ class InvestmentService:
     def lessons(self) -> list[Lesson]:
         return self._repository.list_lessons()
 
+    def lesson(self, slug: str) -> Lesson | None:
+        return next(
+            (lesson for lesson in self.lessons() if lesson.slug == slug), None
+        )
+
     def recommendations(self, profile: RiskProfile) -> list[Recommendation]:
         context = RecommendationContext(_strategy_for(profile))
         investments = self._repository.list_investments(InvestmentQuery())

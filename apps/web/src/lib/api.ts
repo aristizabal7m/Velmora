@@ -5,6 +5,7 @@ import type {
   Investment,
   InvestmentFilters,
   Lesson,
+  MediaUrl,
   MyProfile,
   Recommendation,
   RiskProfile,
@@ -50,6 +51,18 @@ export function getCategories(): Promise<Category[]> {
 
 export function getLessons(): Promise<Lesson[]> {
   return apiFetch<Lesson[]>('/api/v1/lessons')
+}
+
+export function getInvestment(slug: string): Promise<Investment> {
+  return apiFetch<Investment>(`/api/v1/investments/${encodeURIComponent(slug)}`)
+}
+
+/** Portada resuelta con la familia de acceso del usuario (Abstract Factory). */
+export function getInvestmentCover(slug: string, token: string): Promise<MediaUrl> {
+  return apiFetch<MediaUrl>(
+    `/api/v1/investments/${encodeURIComponent(slug)}/cover`,
+    authInit(token),
+  )
 }
 
 export function getInvestments(

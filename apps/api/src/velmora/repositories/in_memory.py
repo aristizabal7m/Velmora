@@ -68,7 +68,8 @@ class InMemoryInvestmentRepository(InvestmentRepository):
         return [category for category in self._categories if category.published]
 
     def list_lessons(self) -> list[Lesson]:
-        return [lesson for lesson in self._lessons if lesson.published]
+        published = [lesson for lesson in self._lessons if lesson.published]
+        return sorted(published, key=lambda lesson: lesson.position)
 
 
 class InMemoryProgressRepository(ProgressRepository):

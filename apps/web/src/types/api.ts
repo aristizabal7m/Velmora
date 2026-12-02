@@ -26,6 +26,19 @@ export interface Investment {
   category_id: string | null
   published: boolean
   disclaimer: string
+  how_it_works: string | null
+  pros: string[]
+  cons: string[]
+  liquidity: string | null
+  regulator: string | null
+  lesson_slug: string | null
+}
+
+export interface QuizQuestion {
+  question: string
+  options: string[]
+  answer: number
+  explanation: string
 }
 
 export interface Lesson {
@@ -34,6 +47,16 @@ export interface Lesson {
   slug: string
   content: string
   published: boolean
+  summary: string
+  position: number
+  reading_minutes: number | null
+  quiz: QuizQuestion[]
+}
+
+export interface MediaUrl {
+  bucket: string
+  path: string
+  url: string
 }
 
 export interface Recommendation {

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { Investment } from '../types/api'
 
 const formatter = new Intl.NumberFormat('es-CO', {
@@ -29,6 +30,9 @@ export function InvestmentCard({ investment }: { investment: Investment }) {
           </div>
         )}
       </dl>
+      <Link className="card-link" to={`/inversiones/${investment.slug}`}>
+        Ver detalle<span className="visually-hidden"> de {investment.name}</span>
+      </Link>
       <p className="disclaimer">{investment.disclaimer}</p>
     </article>
   )

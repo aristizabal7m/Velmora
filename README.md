@@ -2,7 +2,7 @@
 
 **Un universo de inversiones a tu alcance.**
 
-VELMORA es una aplicación web educativa orientada a personas en Colombia que desean conocer y comparar alternativas de inversión. Permite filtrar opciones por riesgo, categoría y monto, consultar lecciones básicas y registrar progreso con autenticación.
+VELMORA es una aplicación web educativa orientada a personas en Colombia que desean conocer y comparar alternativas de inversión. Permite filtrar opciones por riesgo, categoría y monto, consultar la ficha de cada inversión, estudiar seis lecciones con quiz de repaso y registrar el progreso con autenticación.
 
 ## Objetivo
 
@@ -40,7 +40,7 @@ cd Velmora
 # API
 cd apps/api
 uv sync
-uv run fastapi dev src/velmora/main.py
+uv run uvicorn velmora.main:app --reload --app-dir src
 
 # Web (en otra terminal)
 cd apps/web
@@ -95,7 +95,7 @@ cd apps/api && uv run pytest -q && uv run ruff check . && uv run mypy src tests
 cd apps/web && npm run typecheck && npm run lint && npm test && npm run build
 ```
 
-Estado actual verificado: 41 tests Python, 5 tests web y 7 pruebas pgTAP en verde; Ruff, mypy, oxlint, TypeScript y build sin errores.
+Estado actual verificado: 45 tests Python, 7 tests web y 7 pruebas pgTAP en verde; Ruff, mypy, oxlint, TypeScript y build sin errores.
 
 ## API
 
@@ -111,7 +111,8 @@ Estado actual verificado: 41 tests Python, 5 tests web y 7 pruebas pgTAP en verd
 | `GET` | `/api/v1/investments/{slug}/cover` | URL de portada con la familia de usuario (solo publicadas; 401 sin JWT) |
 | `GET` | `/api/v1/investments/{slug}/cover/admin` | URL de portada con la familia administrativa (incluye borradores; requiere admin) |
 | `GET` | `/api/v1/categories` | Categorías publicadas |
-| `GET` | `/api/v1/lessons` | Lecciones publicadas |
+| `GET` | `/api/v1/lessons` | Lecciones publicadas, ordenadas por `position` |
+| `GET` | `/api/v1/lessons/{slug}` | Detalle de una lección: contenido en Markdown y quiz |
 | `POST` | `/api/v1/lessons/{id}/complete` | Guarda el progreso en `user_progress` (idempotente) y notifica observadores |
 | `GET` | `/api/v1/lessons/progress` | IDs de lecciones completadas por el usuario |
 | `GET` | `/api/v1/profile` | Perfil propio: rol, perfil de riesgo y progreso de lecciones |
@@ -120,9 +121,38 @@ Estado actual verificado: 41 tests Python, 5 tests web y 7 pruebas pgTAP en verd
 
 La documentación interactiva está en `/docs`.
 
+## Contenido educativo
+
+### Lecciones
+
+Seis lecciones en orden, cada una con su página (`/lecciones/<slug>`), contenido largo en Markdown (tablas, ejemplos en pesos colombianos e ideas clave), tiempo de lectura y un quiz de repaso:
+
+| # | Lección | Slug |
+| --- | --- | --- |
+| 1 | Qué es una inversión | `que-es-una-inversion` |
+| 2 | Riesgo y rentabilidad | `riesgo-y-rentabilidad` |
+| 3 | Tipos de inversión en Colombia | `tipos-de-inversion` |
+| 4 | Liquidez y plazo | `liquidez-y-plazo` |
+| 5 | Costos e impuestos | `costos-e-impuestos` |
+| 6 | Cómo comparar alternativas | `comparar-alternativas` |
+
+- El botón «Marcar completada» se habilita solo cuando el usuario acierta todas las preguntas del quiz. La validación del quiz es pedagógica y ocurre en el navegador; el progreso se guarda en la API.
+- El Markdown se muestra con `react-markdown` + `remark-gfm`, que no interpreta HTML crudo.
+- Las cifras de las lecciones (tasas, topes, impuestos) son orientativas y remiten a la Superintendencia Financiera, Fogafín o la DIAN.
+
+### Ficha de cada inversión
+
+`/inversiones/<slug>` muestra cómo funciona, ventajas y desventajas, liquidez, quién la vigila y un enlace a la lección relacionada. Con sesión iniciada, la portada se pide a `/investments/{slug}/cover`, que usa la familia de acceso del usuario (Abstract Factory + Adapter); si el archivo `content-images/investments/<slug>.png` no existe, la imagen se oculta.
+
+### Datos
+
+- La migración `20261202000001_rich_content.sql` agrega a `lessons` las columnas `summary`, `position`, `reading_minutes` y `quiz` (`jsonb`), y a `investments` las columnas `how_it_works`, `pros`, `cons`, `liquidity`, `regulator` y `lesson_slug`.
+- `supabase/seed.sql` carga el contenido con `on conflict (slug) do update`, así que se puede volver a ejecutar sobre una base existente.
+- En el proyecto remoto: `./node_modules/.bin/supabase db push` para la migración y después ejecutar `supabase/seed.sql` en el SQL editor.
+
 ### Flujo lecciones → perfil de riesgo → recomendaciones
 
-1. El usuario completa la lección `riesgo-y-rentabilidad` (slug en `services/profile.py`).
+1. El usuario lee la lección `riesgo-y-rentabilidad` (slug en `services/profile.py`), aprueba su quiz y la marca como completada.
 2. Eso habilita elegir su perfil de riesgo (conservador, moderado o agresivo), guardado en `profiles.risk_profile`. La API rechaza con 409 si la lección no está completada; si la lección no existe o no está publicada, no se bloquea.
 3. Explorar pide `/investments/recommendations/me`, que elige la estrategia de recomendación (patrón Strategy) según el perfil guardado.
 
