@@ -59,6 +59,8 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm ci
-      - run: ./node_modules/.bin/supabase start
+      # Solo los servicios que necesitan la migración, el seed y pgTAP: menos
+      # contenedores y ningún puerto extra (el de correo, 54324, chocó en el runner).
+      - run: ./node_modules/.bin/supabase start -x mailpit,studio,realtime,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta
       - run: ./node_modules/.bin/supabase db reset
       - run: ./node_modules/.bin/supabase test db
