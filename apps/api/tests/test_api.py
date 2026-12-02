@@ -197,3 +197,9 @@ def test_investment_detail_includes_educational_fields(client: TestClient) -> No
     assert body["cons"] == ["Poca liquidez"]
     assert body["lesson_slug"] == "riesgo-y-rentabilidad"
     assert body["how_it_works"].startswith("Le prestas")
+
+
+def test_categories_include_type_guide(anonymous_client: TestClient) -> None:
+    category = anonymous_client.get("/api/v1/categories").json()[0]
+
+    assert category["content"].startswith("## ¿Qué es un CDT?")

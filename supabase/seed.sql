@@ -1,12 +1,387 @@
-insert into public.categories (name, slug, description, published)
+-- Tipos de inversión con guía educativa en Markdown (cifras orientativas).
+insert into public.categories (name, slug, description, content, published)
 values
-  ('Depósitos a término fijo', 'cdt', 'Depósitos con tasa y plazo definidos.', true),
-  ('Fondos de inversión colectiva', 'fic', 'Carteras administradas por una sociedad fiduciaria.', true),
-  ('Fondos de capital privado', 'fcp', 'Inversiones en empresas no listadas.', true),
-  ('Renta variable', 'acciones', 'Acciones listadas en la bolsa colombiana.', true),
-  ('Renta fija pública', 'tes', 'Títulos de deuda pública del Estado.', true),
-  ('Criptoactivos', 'cripto', 'Activos digitales de alta volatilidad.', true)
-on conflict (slug) do nothing;
+(
+  'Depósitos a término fijo', 'cdt', 'Depósitos con tasa y plazo definidos.',
+  $g$## ¿Qué es un CDT?
+
+Un **Certificado de Depósito a Término (CDT)** es un acuerdo con un banco, una corporación financiera o una compañía de financiamiento: tú le entregas una suma de dinero durante un plazo fijo y la entidad se compromete a devolvértela con unos intereses pactados desde el primer día.
+
+Es, en la práctica, **prestarle dinero al banco** a cambio de una tasa conocida. Por eso es una de las inversiones más usadas en Colombia para empezar.
+
+## ¿Cómo funciona, paso a paso?
+
+1. **Eliges la entidad.** Debe estar vigilada por la Superintendencia Financiera.
+2. **Defines el monto y el plazo.** Los plazos habituales van de 1 mes a varios años; los más comunes son 90, 180 y 360 días.
+3. **La entidad te ofrece una tasa efectiva anual (E.A.).** Por lo general, a más plazo, mayor tasa.
+4. **Eliges cómo recibir los intereses.** Al vencimiento o de forma periódica (mensual, trimestral…).
+5. **Al vencer el plazo,** retiras el capital con los intereses o lo renuevas. Revisa si tu CDT se renueva automáticamente.
+
+## Un ejemplo con números
+
+Abres un CDT por **$5.000.000** a **12 meses** con una tasa de **10 % E.A.** y pago de intereses al vencimiento:
+
+| Concepto | Valor aproximado |
+| --- | --- |
+| Capital | $5.000.000 |
+| Intereses brutos (10 %) | $500.000 |
+| Total antes de retención en la fuente | $5.500.000 |
+
+De los intereses se descuenta la retención en la fuente, así que lo que recibes es algo menos de $5.500.000. Si ese año la inflación fue del 5 %, tu ganancia **real** ronda el 5 %.
+
+## Tipos de tasa
+
+- **Tasa fija:** sabes exactamente cuánto ganarás. Es la más común.
+- **Tasa variable:** indexada a un indicador como el IPC (inflación) o el IBR, más unos puntos adicionales. Protege mejor frente a la inflación, pero el resultado final no se conoce al inicio.
+
+## ¿Para quién es?
+
+- Para quien prioriza **no perder** y quiere saber cuánto recibirá.
+- Para metas con **fecha conocida**: una matrícula, un viaje, la cuota inicial dentro de un año.
+- Para la parte estable de cualquier portafolio, incluso de perfiles moderados y agresivos.
+
+## Riesgos que debes conocer
+
+- **Liquidez:** en general no puedes retirar el dinero antes del vencimiento. Si el CDT es desmaterializado, se puede vender en el mercado secundario a través de una comisionista, al precio que haya ese día.
+- **Inflación:** si los precios suben más que la tasa del CDT, pierdes poder de compra.
+- **Reinversión:** al vencer, las tasas pueden haber bajado y la renovación pagará menos.
+- **Entidad:** si la entidad quiebra, el seguro de depósitos de Fogafín cubre hasta un tope por persona y por entidad.
+
+## Cómo empezar
+
+1. Compara la **tasa E.A.** de varias entidades para el mismo plazo.
+2. Verifica que la entidad esté **inscrita en Fogafín**.
+3. Revisa el monto mínimo, la forma de pago de intereses y si hay renovación automática.
+4. Abre el CDT en la oficina o la app de la entidad.
+
+## Preguntas frecuentes
+
+**¿Puedo sacar el dinero antes?** Normalmente no. Por eso elige un plazo que coincida con cuándo vas a necesitar el dinero.
+
+**¿Qué pasa si el banco quiebra?** Fogafín devuelve los depósitos hasta el tope de su seguro. Consulta el valor vigente en fogafin.gov.co.
+
+**¿Es mejor que una cuenta de ahorros?** Suele pagar más intereses, a cambio de no poder usar el dinero durante el plazo.$g$,
+  true
+),
+(
+  'Fondos de inversión colectiva', 'fic', 'Carteras administradas por una sociedad fiduciaria.',
+  $g$## ¿Qué es un fondo de inversión colectiva?
+
+Un **Fondo de Inversión Colectiva (FIC)** junta el dinero de muchas personas para invertirlo en conjunto. Un administrador profesional (una sociedad fiduciaria, una comisionista de bolsa o una sociedad administradora de inversión) decide en qué invertir según la política del fondo.
+
+La gran ventaja: con poco dinero accedes a una **cartera diversificada** que sería difícil armar por tu cuenta.
+
+## ¿Cómo funciona?
+
+- Cuando entras al fondo, tu dinero se convierte en **unidades**.
+- El **valor de la unidad** cambia cada día según los resultados de las inversiones del fondo.
+- Tu saldo es: número de unidades × valor de la unidad.
+- Los activos del fondo están **separados del patrimonio** de la administradora: si a ella le va mal, el dinero del fondo sigue perteneciendo a los inversionistas.
+
+## Un ejemplo con números
+
+| Momento | Valor de la unidad | Tus unidades | Tu saldo |
+| --- | --- | --- | --- |
+| Inviertes $1.000.000 | $10.000 | 100 | $1.000.000 |
+| Seis meses después | $10.400 | 100 | $1.040.000 |
+| Un mal mes | $10.300 | 100 | $1.030.000 |
+
+La rentabilidad no es fija: algunos días o meses puede ser negativa, aunque en los fondos conservadores esas caídas suelen ser pequeñas.
+
+## Tipos de fondos
+
+| Tipo | En qué invierte | Riesgo |
+| --- | --- | --- |
+| Renta fija a la vista | CDT, cuentas y bonos de corto plazo | Bajo |
+| Renta fija de largo plazo | Bonos y TES de mayor plazo | Bajo a medio |
+| Balanceados | Mezcla de renta fija y acciones | Medio |
+| De acciones | Acciones locales o internacionales | Alto |
+| Inmobiliarios | Inmuebles o participaciones en ellos | Medio a alto |
+
+Además, los fondos pueden ser **abiertos** (retiras cuando quieras), **con pacto de permanencia** (penalizan el retiro antes de un plazo) o **cerrados** (solo se retira al final).
+
+## ¿Para quién es?
+
+- Para quien quiere **diversificar desde montos bajos**.
+- Para quien no tiene tiempo de elegir inversiones una por una.
+- Los fondos a la vista funcionan bien para el **fondo de emergencia** o para dinero que necesitarás pronto.
+
+## Riesgos que debes conocer
+
+- **No hay rentabilidad garantizada** y no tienen el seguro de Fogafín.
+- **Comisión de administración:** reduce tu ganancia cada año.
+- **Riesgo de mercado:** en fondos de largo plazo o de acciones, las caídas pueden ser mayores.
+
+## Cómo empezar
+
+Lee cuatro documentos que todo fondo debe publicar:
+
+1. **Reglamento:** las reglas del fondo.
+2. **Prospecto:** la política de inversión explicada.
+3. **Ficha técnica:** rentabilidades históricas, comisión y composición del portafolio.
+4. **Informe de rendición de cuentas:** cómo le fue al fondo en el periodo.
+
+Compara fondos del mismo tipo, con atención a la comisión y a la rentabilidad de varios años, no solo la del último mes.
+
+## Preguntas frecuentes
+
+**¿Puedo perder dinero?** Sí, el valor de la unidad puede bajar. En fondos conservadores la probabilidad y el tamaño de la pérdida son menores.
+
+**¿La rentabilidad publicada ya descuenta la comisión?** Normalmente se publica neta de comisión de administración; confírmalo en la ficha técnica.
+
+**¿Cuánto tarda un retiro?** En un fondo abierto suele ser de uno a pocos días hábiles.$g$,
+  true
+),
+(
+  'Fondos de capital privado', 'fcp', 'Inversiones en empresas no listadas.',
+  $g$## ¿Qué es un fondo de capital privado?
+
+Un **Fondo de Capital Privado (FCP)** es un fondo cerrado que invierte principalmente en activos que **no se negocian en la bolsa**: participaciones en empresas en crecimiento, proyectos inmobiliarios, infraestructura o deuda privada.
+
+La idea es comprar, hacer crecer el negocio durante varios años y vender con ganancia. Por eso se habla de inversiones de **largo plazo y baja liquidez**.
+
+## ¿Cómo funciona?
+
+Un FCP pasa por un ciclo de vida, que suele durar entre 5 y 10 años:
+
+1. **Levantamiento de capital:** los inversionistas se comprometen a aportar un monto.
+2. **Inversión:** el gestor hace **llamados de capital**, es decir, pide el dinero comprometido a medida que encuentra oportunidades.
+3. **Gestión:** el equipo del fondo acompaña a las empresas o proyectos para que crezcan.
+4. **Desinversión:** vende las participaciones y reparte las ganancias.
+
+Un **comité de inversiones** aprueba las decisiones y un **gestor profesional** las ejecuta.
+
+## La curva en J
+
+En los primeros años es normal que el fondo muestre resultados **negativos**: se pagan comisiones y gastos y las inversiones todavía no maduran. Las ganancias, si llegan, aparecen al final del ciclo. Al graficarlo, el valor dibuja una "J".
+
+## Un ejemplo con números
+
+Te comprometes con **$60.000.000** en un fondo a 8 años:
+
+| Año | Qué pasa |
+| --- | --- |
+| 1 a 3 | Te piden el capital en varios llamados; el valor del fondo puede caer por gastos |
+| 4 a 6 | Las empresas crecen; algunas inversiones se venden |
+| 7 a 8 | Se venden las restantes y se reparten los resultados |
+
+El resultado final puede ser una ganancia importante… o una pérdida, si los proyectos no salen como se esperaba.
+
+## ¿Para quién es?
+
+- Inversionistas con **patrimonio alto**, que pueden inmovilizar dinero durante años.
+- Personas con experiencia o asesoría profesional.
+- Como **complemento** de un portafolio ya diversificado, nunca como única inversión.
+
+## Riesgos que debes conocer
+
+- **Montos mínimos muy altos**, fijados por la normativa y por cada fondo.
+- **Liquidez muy baja:** normalmente no puedes salir antes del final.
+- **Riesgo de ejecución:** que los proyectos no crezcan como se proyectó.
+- **Valoración menos frecuente:** el valor del fondo se estima, porque sus activos no tienen precio diario en bolsa.
+
+## Cómo empezar
+
+1. Lee el **reglamento** del fondo: plazo, comisiones, llamados de capital y política de inversión.
+2. Conoce la **trayectoria del gestor** en fondos anteriores.
+3. Revisa que la sociedad administradora esté vigilada por la Superintendencia Financiera.
+
+## Preguntas frecuentes
+
+**¿Puedo retirarme antes?** En general no. Algunas participaciones pueden cederse a otro inversionista, pero no es sencillo.
+
+**¿Por qué rinden más?** Porque se paga una **prima por iliquidez y por riesgo**: el inversionista acepta no tener su dinero disponible durante años.$g$,
+  true
+),
+(
+  'Renta variable', 'acciones', 'Acciones listadas en la bolsa colombiana.',
+  $g$## ¿Qué es una acción?
+
+Una **acción** es una pequeña parte de la propiedad de una empresa. Si compras acciones de una compañía que cotiza en la Bolsa de Valores de Colombia, te conviertes en **socio**: participas en sus ganancias y también en sus pérdidas.
+
+Se llama **renta variable** porque no sabes de antemano cuánto vas a ganar: depende de cómo le vaya a la empresa y de lo que el mercado esté dispuesto a pagar por ella.
+
+## ¿Cómo puedes ganar?
+
+1. **Valorización:** compras a un precio y vendes más caro.
+2. **Dividendos:** la empresa reparte parte de sus utilidades entre los accionistas, normalmente una o varias veces al año.
+
+## Un ejemplo con números
+
+Compras **100 acciones a $10.000** cada una: inviertes $1.000.000 más la comisión de la operación.
+
+| Escenario | Precio por acción | Valor de tu inversión | Resultado |
+| --- | --- | --- | --- |
+| La acción sube | $11.000 | $1.100.000 | +10 % |
+| La acción baja | $8.000 | $800.000 | −20 % |
+| Dividendo de $300 por acción | — | Recibes $30.000 | Ingreso adicional |
+
+Fíjate que una caída del 20 % exige luego una subida del **25 %** solo para recuperar lo perdido.
+
+## Cómo comprar acciones
+
+1. Abre una cuenta en una **sociedad comisionista de bolsa** o en una plataforma autorizada.
+2. Completa tu **perfil de riesgo**: la entidad debe conocerlo antes de ofrecerte productos.
+3. Da una **orden de compra**: a precio de mercado o a un precio límite.
+4. Tus acciones quedan registradas a tu nombre en el depósito centralizado de valores (Deceval).
+
+## Formas de diversificar
+
+- **Varias empresas y sectores:** no dependes de una sola compañía.
+- **Fondos de acciones o ETF:** con una sola compra tienes una canasta de empresas. Por ejemplo, fondos que replican el índice MSCI COLCAP de la bolsa colombiana.
+- **Mercado internacional:** a través del Mercado Global Colombiano puedes acceder a acciones y ETF extranjeros desde una comisionista local.
+
+## ¿Para quién es?
+
+- Perfiles **moderados o agresivos**.
+- Metas de **largo plazo** (más de 3 a 5 años), para darle tiempo al mercado de recuperarse de las caídas.
+
+## Riesgos que debes conocer
+
+- **Volatilidad:** el precio puede caer mucho en días o semanas.
+- **Concentración:** poner todo en una empresa multiplica el riesgo.
+- **Liquidez:** algunas acciones se negocian poco y es difícil venderlas a buen precio.
+- **Emociones:** vender en pánico durante una caída suele convertir una pérdida temporal en definitiva.
+
+## Preguntas frecuentes
+
+**¿Necesito mucho dinero?** No. Puedes empezar con montos bajos, aunque las comisiones pesan más en operaciones pequeñas.
+
+**¿Cómo sé si una acción está cara?** Se estudian las finanzas de la empresa y su sector. Si no tienes tiempo, un fondo diversificado es una alternativa.
+
+**¿Pago impuestos?** Los dividendos y algunas ganancias pueden estar gravados; consulta la normativa vigente o a un asesor tributario.$g$,
+  true
+),
+(
+  'Renta fija pública', 'tes', 'Títulos de deuda pública del Estado.',
+  $g$## ¿Qué son los TES?
+
+Los **Títulos de Tesorería (TES)** son bonos que emite el Gobierno Nacional, a través del Ministerio de Hacienda, para financiarse. Al comprarlos **le prestas dinero al Estado**, que se compromete a pagarte intereses periódicos (cupones) y a devolver el capital en una fecha fija.
+
+Se consideran de **riesgo bajo** dentro del mercado colombiano porque el emisor es la Nación.
+
+## ¿Cómo funcionan?
+
+- Cada TES tiene un **valor nominal**, una **tasa cupón** y una **fecha de vencimiento**.
+- Los TES de tasa fija pagan normalmente **un cupón al año**.
+- Al vencimiento recibes el valor nominal.
+- Mientras tanto, el TES se puede **comprar y vender en el mercado secundario** a un precio que cambia todos los días.
+
+## Tipos de TES
+
+| Tipo | Cómo paga | Para qué sirve |
+| --- | --- | --- |
+| Tasa fija en pesos | Cupón fijo anual | Saber de antemano cuánto recibirás |
+| Denominados en UVR | Capital ajustado por inflación | Protegerse frente a la inflación |
+| Corto plazo | Se compran con descuento, sin cupón | Inversiones de menos de un año |
+
+## Precio y tasa: el sube y baja
+
+El precio de un bono y las tasas de interés del mercado se mueven en **direcciones opuestas**:
+
+- Si las tasas **suben**, tu TES (que paga la tasa vieja, más baja) vale **menos** en el mercado.
+- Si las tasas **bajan**, tu TES vale **más**.
+
+> **Ejemplo:** compras un TES con cupón del 10 % al 100 % de su valor. Si las tasas del mercado suben al 12 %, nadie pagará 100 % por un bono que paga 10 %, así que su precio baja. Si lo conservas hasta el vencimiento, igual recibes los cupones y el 100 % del capital.
+
+## ¿Para quién es?
+
+- Perfiles **conservadores o moderados** con plazos de uno o más años.
+- Quien busca ingresos periódicos (los cupones).
+- Quien quiere protegerse de la inflación con TES en UVR.
+
+## Riesgos que debes conocer
+
+- **Riesgo de tasa de interés:** si vendes antes del vencimiento, puedes recibir menos de lo que pagaste.
+- **Inflación:** en los TES de tasa fija, una inflación alta reduce tu ganancia real.
+- **Acceso:** se compran a través de intermediarios, con montos y comisiones que varían.
+
+## Cómo empezar
+
+1. A través de una **comisionista de bolsa** o de un banco que los ofrezca.
+2. De forma indirecta, con un **fondo de inversión colectiva** que invierta en TES; es más sencillo y diversificado.
+3. Revisa plazo, tasa cupón, precio de compra y comisión antes de invertir.
+
+## Preguntas frecuentes
+
+**¿Puedo perder dinero con TES?** Si los conservas hasta el vencimiento, recibes lo pactado. Si los vendes antes, el precio puede ser menor al de compra.
+
+**¿Qué es la UVR?** La Unidad de Valor Real, una unidad que se ajusta con la inflación. Un TES en UVR mantiene el poder de compra del capital.$g$,
+  true
+),
+(
+  'Criptoactivos', 'cripto', 'Activos digitales de alta volatilidad.',
+  $g$## ¿Qué es un criptoactivo?
+
+Un **criptoactivo** es un activo digital registrado en una **blockchain**: un libro contable público, compartido entre miles de computadores, que nadie controla de forma centralizada. El más conocido es **bitcoin**, pero existen miles más.
+
+Su valor no depende de una empresa ni de un gobierno, sino de **cuánto está dispuesta a pagar la gente** por él en cada momento. Por eso su precio puede cambiar con mucha fuerza.
+
+## Tipos principales
+
+| Tipo | Ejemplo | Característica |
+| --- | --- | --- |
+| Bitcoin | BTC | El primero y el de mayor tamaño; oferta limitada |
+| Plataformas | Ether (ETH) | Redes sobre las que se crean aplicaciones |
+| Monedas estables | Stablecoins atadas al dólar | Buscan mantener un precio fijo; dependen de su emisor |
+| Otras (altcoins) | Miles de proyectos | Riesgo muy alto; muchas desaparecen |
+
+## ¿Cómo se compran?
+
+1. En una **plataforma de intercambio (exchange)** o una aplicación de compraventa.
+2. Los criptoactivos se guardan en una **billetera**:
+   - **Custodiada:** la plataforma guarda tus llaves. Es más fácil, pero dependes de ella.
+   - **Propia:** tú guardas tus llaves privadas. Si las pierdes, **pierdes el acceso para siempre**.
+
+## Un ejemplo con números
+
+Compras **$500.000** en un criptoactivo:
+
+| Escenario | Variación | Valor |
+| --- | --- | --- |
+| Un buen mes | +30 % | $650.000 |
+| Un mal mes | −40 % | $300.000 |
+| Un ciclo bajista | −70 % | $150.000 |
+
+Caídas de más del 50 % ya han ocurrido varias veces, incluso en los criptoactivos más grandes.
+
+## Su situación en Colombia
+
+- **No son moneda de curso legal**: nadie está obligado a recibirlos como pago.
+- Las plataformas **no están vigiladas** como un banco o una comisionista, y no existe un seguro de depósitos.
+- La Superintendencia Financiera ha advertido sobre sus riesgos.
+- Se deben **declarar** como activos y sus ganancias pueden tener impuestos.
+
+## ¿Para quién es?
+
+- Solo para **dinero que puedas perder por completo** sin afectar tus metas.
+- Como una porción **pequeña** de un portafolio ya diversificado, nunca como inversión principal.
+
+## Riesgos que debes conocer
+
+- **Volatilidad extrema.**
+- **Fraudes:** falsos asesores, pirámides con "rentabilidad garantizada", aplicaciones falsas.
+- **Hackeos o quiebras** de plataformas.
+- **Pérdida de llaves** o envíos a direcciones equivocadas, que no se pueden revertir.
+
+## Buenas prácticas
+
+1. Usa plataformas reconocidas y activa la **verificación en dos pasos**.
+2. **Nunca compartas** tus llaves privadas ni tus códigos.
+3. Desconfía de cualquiera que te prometa ganancias seguras o te pida enviar cripto "para invertir por ti".
+4. Invierte solo lo que estás dispuesto a perder.
+
+## Preguntas frecuentes
+
+**¿Es una estafa?** El criptoactivo en sí no, pero es un terreno donde abundan las estafas. Muchas pirámides usan la palabra "cripto" para atraer víctimas.
+
+**¿Si la plataforma quiebra, recupero mi dinero?** No hay garantía: no existe un seguro como el de Fogafín.$g$,
+  true
+)
+on conflict (slug) do update set
+  name = excluded.name,
+  description = excluded.description,
+  content = excluded.content;
 
 -- Inversiones con ficha educativa. `on conflict do update` permite volver a
 -- ejecutar el seed sobre una base que ya tenía la versión corta.

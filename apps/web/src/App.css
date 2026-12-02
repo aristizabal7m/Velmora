@@ -603,3 +603,30 @@
   background: var(--brand-light);
   border-radius: 10px;
 }
+
+/* Guía del tipo de inversión */
+.category-tag {
+  margin: 0 0 8px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+}
+
+.type-guide {
+  margin: 40px 0 24px;
+  padding: 24px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: 12px;
+}
+
+.type-guide .prose h2:first-child {
+  margin-top: 12px;
+}

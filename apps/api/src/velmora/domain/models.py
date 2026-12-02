@@ -28,6 +28,8 @@ class Category(ORMModel):
     slug: str
     description: str | None = None
     published: bool = True
+    # Guía educativa del tipo de inversión, en Markdown.
+    content: str = ""
 
 
 class Investment(ORMModel):

@@ -95,7 +95,7 @@ cd apps/api && uv run pytest -q && uv run ruff check . && uv run mypy src tests
 cd apps/web && npm run typecheck && npm run lint && npm test && npm run build
 ```
 
-Estado actual verificado: 45 tests Python, 7 tests web y 7 pruebas pgTAP en verde; Ruff, mypy, oxlint, TypeScript y build sin errores.
+Estado actual verificado: 46 tests Python, 7 tests web y 7 pruebas pgTAP en verde; Ruff, mypy, oxlint, TypeScript y build sin errores.
 
 ## API
 
@@ -142,13 +142,14 @@ Seis lecciones en orden, cada una con su página (`/lecciones/<slug>`), contenid
 
 ### Ficha de cada inversión
 
-`/inversiones/<slug>` muestra cómo funciona, ventajas y desventajas, liquidez, quién la vigila y un enlace a la lección relacionada. Con sesión iniciada, la portada se pide a `/investments/{slug}/cover`, que usa la familia de acceso del usuario (Abstract Factory + Adapter); si el archivo `content-images/investments/<slug>.png` no existe, la imagen se oculta.
+`/inversiones/<slug>` muestra cómo funciona el producto, ventajas y desventajas, liquidez, quién la vigila y un enlace a la lección relacionada. Debajo aparece la **guía del tipo de inversión** (CDT, FIC, capital privado, acciones, TES o criptoactivos): qué es, cómo funciona paso a paso, un ejemplo con números, para quién es, riesgos, cómo empezar y preguntas frecuentes. La guía vive en `categories.content` (Markdown), así que sirve para cualquier producto de ese tipo. Con sesión iniciada, la portada se pide a `/investments/{slug}/cover`, que usa la familia de acceso del usuario (Abstract Factory + Adapter); si el archivo `content-images/investments/<slug>.png` no existe, la imagen se oculta.
 
 ### Datos
 
 - La migración `20261202000001_rich_content.sql` agrega a `lessons` las columnas `summary`, `position`, `reading_minutes` y `quiz` (`jsonb`), y a `investments` las columnas `how_it_works`, `pros`, `cons`, `liquidity`, `regulator` y `lesson_slug`.
+- La migración `20261203000001_category_guides.sql` agrega `content` (Markdown) a `categories`.
 - `supabase/seed.sql` carga el contenido con `on conflict (slug) do update`, así que se puede volver a ejecutar sobre una base existente.
-- En el proyecto remoto: `./node_modules/.bin/supabase db push` para la migración y después ejecutar `supabase/seed.sql` en el SQL editor.
+- En el proyecto remoto: `./node_modules/.bin/supabase db push` para las migraciones y después ejecutar `supabase/seed.sql` en el SQL editor.
 
 ### Flujo lecciones → perfil de riesgo → recomendaciones
 
