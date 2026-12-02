@@ -75,8 +75,10 @@ export interface CurrentUser {
 export interface InvestmentFilters {
   risk: RiskLevel | ''
   category: string
-  minAmount: string
-  maxAmount: string
+  /** «¿Cuánto quieres invertir?»: se envía como max_amount. */
+  budget: string
+  /** «¿En cuánto tiempo necesitas el dinero?», en meses: se envía como max_horizon. */
+  horizon: string
 }
 
 export interface MyProfile {

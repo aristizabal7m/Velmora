@@ -39,6 +39,7 @@ class InvestmentService:
         category: str | None = None,
         min_amount: Decimal | None = None,
         max_amount: Decimal | None = None,
+        max_horizon: int | None = None,
     ) -> list[Investment]:
         builder = InvestmentQueryBuilder()
         if risk is not None:
@@ -49,6 +50,8 @@ class InvestmentService:
             builder = builder.with_min_amount(min_amount)
         if max_amount is not None:
             builder = builder.with_max_amount(max_amount)
+        if max_horizon is not None:
+            builder = builder.with_max_horizon(max_horizon)
         return self._repository.list_investments(builder.build())
 
     def detail(self, slug: str) -> Investment | None:

@@ -203,3 +203,32 @@ def test_categories_include_type_guide(anonymous_client: TestClient) -> None:
     category = anonymous_client.get("/api/v1/categories").json()[0]
 
     assert category["content"].startswith("## ¿Qué es un CDT?")
+
+
+def test_moderate_profile_prefers_medium_risk(client: TestClient) -> None:
+    response = client.get(
+        "/api/v1/investments/recommendations", params={"profile": "moderado"}
+    )
+
+    top = response.json()[0]["investment"]
+    assert top["risk_level"] == "medio"
+    assert top["slug"] == "fic-moderado"
+
+
+def test_budget_and_horizon_filters(client: TestClient) -> None:
+    # «¿Cuánto quieres invertir?» → max_amount; «¿En cuánto tiempo?» → max_horizon.
+    budget = client.get("/api/v1/investments", params={"max_amount": "600000"})
+    both = client.get(
+        "/api/v1/investments", params={"max_amount": "600000", "max_horizon": "12"}
+    )
+
+    # Con $600.000 caben el CDT ($100.000) y el FIC ($500.000), no las acciones.
+    assert {item["slug"] for item in budget.json()} == {"cdt-bancario", "fic-moderado"}
+    # Si además el dinero se necesita en 12 meses, queda solo el CDT.
+    assert [item["slug"] for item in both.json()] == ["cdt-bancario"]
+
+
+def test_invalid_horizon_returns_422(client: TestClient) -> None:
+    response = client.get("/api/v1/investments", params={"max_horizon": "0"})
+
+    assert response.status_code == 422

@@ -69,6 +69,7 @@ classDiagram
         +with_category(slug) InvestmentQueryBuilder
         +with_min_amount(amount) InvestmentQueryBuilder
         +with_max_amount(amount) InvestmentQueryBuilder
+        +with_max_horizon(months) InvestmentQueryBuilder
         +including_unpublished() InvestmentQueryBuilder
         +build() InvestmentQuery
     }
@@ -77,13 +78,14 @@ classDiagram
         +category_slug: str
         +min_amount: Decimal
         +max_amount: Decimal
+        +max_horizon_months: int
         +published_only: bool
     }
 
     InvestmentQueryBuilder ..> InvestmentQuery : construye
 ```
 
-El builder valida que los montos no sean negativos y que el mínimo no supere el máximo. `InvestmentQuery` es inmutable: cada paso usa `model_copy(update=...)`.
+El builder valida que los montos no sean negativos, que el mínimo no supere el máximo y que el plazo sea de al menos un mes. `InvestmentQuery` es inmutable: cada paso usa `model_copy(update=...)`.
 
 ## Adapter (estructural)
 

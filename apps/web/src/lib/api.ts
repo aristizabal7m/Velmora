@@ -72,8 +72,9 @@ export function getInvestments(
   const params = new URLSearchParams()
   if (filters.risk) params.set('risk', filters.risk)
   if (filters.category) params.set('category', filters.category)
-  if (filters.minAmount) params.set('min_amount', filters.minAmount)
-  if (filters.maxAmount) params.set('max_amount', filters.maxAmount)
+  // El presupuesto limita la inversión mínima que pide cada alternativa.
+  if (filters.budget) params.set('max_amount', filters.budget)
+  if (filters.horizon) params.set('max_horizon', filters.horizon)
   const query = params.size > 0 ? `?${params.toString()}` : ''
   return apiFetch<Investment[]>(`/api/v1/investments${query}`, authInit(token))
 }

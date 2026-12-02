@@ -630,3 +630,29 @@
 .type-guide .prose h2:first-child {
   margin-top: 12px;
 }
+
+.field-help {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-field label {
+  font-weight: 600;
+}
+
+.filters .filter-field input,
+.filters .filter-field select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+}

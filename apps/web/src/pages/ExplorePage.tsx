@@ -20,10 +20,9 @@ import type {
 
 const FILTER_DEBOUNCE_MS = 300
 
-function rangeError(filters: InvestmentFilters): string | null {
-  const { minAmount, maxAmount } = filters
-  if (minAmount && maxAmount && Number(minAmount) > Number(maxAmount)) {
-    return 'El monto mínimo no puede superar el máximo.'
+function budgetError(filters: InvestmentFilters): string | null {
+  if (filters.budget && Number(filters.budget) < 0) {
+    return 'El monto a invertir no puede ser negativo.'
   }
   return null
 }
@@ -31,8 +30,8 @@ function rangeError(filters: InvestmentFilters): string | null {
 const initialFilters: InvestmentFilters = {
   risk: '',
   category: '',
-  minAmount: '',
-  maxAmount: '',
+  budget: '',
+  horizon: '',
 }
 
 export function ExplorePage() {
@@ -46,7 +45,7 @@ export function ExplorePage() {
   const { profile } = useMyProfile(token)
   const riskProfile = profile?.risk_profile ?? null
   const debouncedFilters = useDebouncedValue(filters, FILTER_DEBOUNCE_MS)
-  const invalidRange = rangeError(debouncedFilters)
+  const invalidRange = budgetError(debouncedFilters)
 
   useEffect(() => {
     let active = true
@@ -141,7 +140,12 @@ export function ExplorePage() {
               <InvestmentCard key={investment.id} investment={investment} />
             ))}
           </div>
-          {investments.length === 0 && <p>No hay alternativas con estos filtros.</p>}
+          {investments.length === 0 && (
+            <p>
+              No hay alternativas con estos filtros. Prueba con un monto mayor o un plazo más
+              largo.
+            </p>
+          )}
         </section>
       )}
 

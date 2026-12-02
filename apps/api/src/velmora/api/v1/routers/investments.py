@@ -33,10 +33,16 @@ def list_investments(
     category: str | None = None,
     min_amount: Decimal | None = None,
     max_amount: Decimal | None = None,
+    max_horizon: int | None = None,
     service: InvestmentService = Depends(get_investment_service),
 ) -> list[Investment]:
+    """Filtra por la inversión mínima de cada alternativa.
+
+    En la web, «¿Cuánto quieres invertir?» se envía como `max_amount` y
+    «¿En cuánto tiempo necesitas el dinero?» como `max_horizon` (meses).
+    """
     try:
-        return service.search(risk, category, min_amount, max_amount)
+        return service.search(risk, category, min_amount, max_amount, max_horizon)
     except ValidationError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
