@@ -274,3 +274,332 @@
 .progress-note {
   color: var(--text);
 }
+
+/* Enlaces de tarjetas */
+.card-link {
+  display: inline-block;
+  margin: 4px 0 8px;
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.breadcrumb {
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+/* Progreso de lecciones */
+.progress {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0;
+  max-width: 480px;
+}
+
+.progress p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--brand-light);
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transition: width 0.3s ease;
+}
+
+/* Índice de lecciones */
+.lesson-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 16px;
+}
+
+.lesson-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.lesson-item h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.lesson-item h2 a {
+  text-decoration: none;
+}
+
+.lesson-item p {
+  margin: 0 0 6px;
+}
+
+.lesson-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--brand);
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+
+.lesson-number.done {
+  background: var(--brand);
+  color: var(--surface);
+}
+
+.lesson-meta {
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Página de lección */
+.lesson-page,
+.investment-page {
+  max-width: 760px;
+}
+
+.lesson-header h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  margin: 0 0 12px;
+}
+
+.lesson-summary {
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.prose {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.prose h2 {
+  margin: 40px 0 12px;
+  font-size: 24px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 15px;
+}
+
+.prose th,
+.prose td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.prose th {
+  background: var(--brand-light);
+  color: var(--text-strong);
+}
+
+.prose blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--brand);
+  background: var(--surface);
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+/* Quiz */
+.quiz {
+  display: grid;
+  gap: 16px;
+  margin: 40px 0 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.quiz h2 {
+  margin: 0;
+}
+
+.quiz-question {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.quiz-question legend {
+  padding: 0 4px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.quiz-option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.quiz-feedback {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.quiz-feedback.ok {
+  color: var(--brand-dark);
+}
+
+.quiz-feedback.bad {
+  color: var(--error);
+}
+
+.quiz-result {
+  margin: 0;
+  font-weight: 600;
+  color: var(--brand-dark);
+}
+
+.quiz button,
+.lesson-complete button {
+  justify-self: start;
+  padding: 10px 16px;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  background: var(--brand);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.quiz button:disabled,
+.lesson-complete button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lesson-complete {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* Detalle de inversión */
+.investment-cover {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.fact-grid div {
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.fact-grid dt {
+  font-size: 14px;
+}
+
+.fact-grid dd {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.pros-cons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.pros-cons section {
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.pros-cons h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.pros-cons .pros {
+  border-top: 4px solid var(--brand);
+}
+
+.pros-cons .cons {
+  border-top: 4px solid var(--error);
+}
+
+.detail-list {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.detail-list dt {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.detail-list dd {
+  margin: 2px 0 0;
+}
+
+.related-lesson {
+  padding: 14px 16px;
+  background: var(--brand-light);
+  border-radius: 10px;
+}

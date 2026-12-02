@@ -3,6 +3,8 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { Header } from './components/Header'
 import { AuthProvider } from './context/AuthContext'
 import { ExplorePage } from './pages/ExplorePage'
+import { InvestmentDetailPage } from './pages/InvestmentDetailPage'
+import { LessonDetailPage } from './pages/LessonDetailPage'
 import { LessonsPage } from './pages/LessonsPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -20,6 +22,8 @@ function Layout() {
         <Routes>
           <Route path="/" element={<ExplorePage />} />
           <Route path="/lecciones" element={<LessonsPage />} />
+          <Route path="/lecciones/:slug" element={<LessonDetailPage />} />
+          <Route path="/inversiones/:slug" element={<InvestmentDetailPage />} />
           <Route path="/ingresar" element={<LoginPage />} />
           <Route path="/perfil" element={<ProfilePage />} />
           <Route path="*" element={<NotFoundPage />} />

@@ -176,6 +176,12 @@ export function ExplorePage() {
               <article key={recommendation.investment.id} className="investment-card">
                 <h3>{recommendation.investment.name}</h3>
                 <p>{recommendation.reason}</p>
+                <Link
+                  className="card-link"
+                  to={`/inversiones/${recommendation.investment.slug}`}
+                >
+                  Ver detalle
+                </Link>
               </article>
             ))}
           </div>

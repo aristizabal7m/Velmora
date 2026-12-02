@@ -41,6 +41,20 @@ class Investment(ORMModel):
     category_id: UUID | None = None
     published: bool = True
     disclaimer: str
+    # Ficha educativa (opcional: las inversiones antiguas no la tienen).
+    how_it_works: str | None = None
+    pros: list[str] = Field(default_factory=list)
+    cons: list[str] = Field(default_factory=list)
+    liquidity: str | None = None
+    regulator: str | None = None
+    lesson_slug: str | None = None
+
+
+class QuizQuestion(BaseModel):
+    question: str
+    options: list[str]
+    answer: int
+    explanation: str = ""
 
 
 class Lesson(ORMModel):
@@ -49,6 +63,10 @@ class Lesson(ORMModel):
     slug: str
     content: str
     published: bool = True
+    summary: str = ""
+    position: int = 0
+    reading_minutes: int | None = None
+    quiz: list[QuizQuestion] = Field(default_factory=list)
 
 
 class Profile(ORMModel):

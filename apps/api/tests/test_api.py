@@ -166,3 +166,34 @@ def test_admin_cover_rejects_regular_user(client: TestClient) -> None:
     response = client.get("/api/v1/investments/borrador/cover/admin")
 
     assert response.status_code == 403
+
+
+def test_lessons_are_ordered_by_position(anonymous_client: TestClient) -> None:
+    slugs = [item["slug"] for item in anonymous_client.get("/api/v1/lessons").json()]
+
+    assert slugs == ["que-es-una-inversion", "riesgo-y-rentabilidad"]
+
+
+def test_lesson_detail_includes_content_and_quiz(
+    anonymous_client: TestClient,
+) -> None:
+    response = anonymous_client.get("/api/v1/lessons/riesgo-y-rentabilidad")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["content"].startswith("## Riesgo")
+    assert body["quiz"][0]["options"] == ["Sí", "No"]
+    assert body["quiz"][0]["answer"] == 0
+
+
+def test_lesson_detail_missing_returns_404(anonymous_client: TestClient) -> None:
+    assert anonymous_client.get("/api/v1/lessons/no-existe").status_code == 404
+
+
+def test_investment_detail_includes_educational_fields(client: TestClient) -> None:
+    body = client.get("/api/v1/investments/cdt-bancario").json()
+
+    assert body["pros"] == ["Tasa conocida"]
+    assert body["cons"] == ["Poca liquidez"]
+    assert body["lesson_slug"] == "riesgo-y-rentabilidad"
+    assert body["how_it_works"].startswith("Le prestas")

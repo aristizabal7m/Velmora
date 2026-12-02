@@ -19,6 +19,7 @@ from velmora.domain.models import (
     Category,
     Investment,
     Lesson,
+    QuizQuestion,
     RiskLevel,
 )
 from velmora.main import app
@@ -84,6 +85,12 @@ def repository(category: Category) -> InMemoryInvestmentRepository:
             category_id=category.id,
             published=True,
             disclaimer="No garantiza rendimientos.",
+            how_it_works="Le prestas dinero a un banco a un plazo fijo.",
+            pros=["Tasa conocida"],
+            cons=["Poca liquidez"],
+            liquidity="Baja",
+            regulator="Superintendencia Financiera",
+            lesson_slug="riesgo-y-rentabilidad",
         ),
         Investment(
             id=uuid4(),
@@ -119,18 +126,28 @@ def repository(category: Category) -> InMemoryInvestmentRepository:
             disclaimer="No garantiza rendimientos.",
         ),
     ]
+    # Declaradas fuera de orden a propósito: el repositorio ordena por position.
     lessons = [
+        Lesson(
+            id=uuid4(),
+            title="Riesgo y rentabilidad",
+            slug="riesgo-y-rentabilidad",
+            content="## Riesgo\n\nTexto",
+            position=2,
+            quiz=[
+                QuizQuestion(
+                    question="¿Más rentabilidad implica más riesgo?",
+                    options=["Sí", "No"],
+                    answer=0,
+                )
+            ],
+        ),
         Lesson(
             id=uuid4(),
             title="Qué es una inversión",
             slug="que-es-una-inversion",
             content="Texto",
-        ),
-        Lesson(
-            id=uuid4(),
-            title="Riesgo y rentabilidad",
-            slug="riesgo-y-rentabilidad",
-            content="Texto",
+            position=1,
         ),
     ]
     return InMemoryInvestmentRepository(investments, [category], lessons)

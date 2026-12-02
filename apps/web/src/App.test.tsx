@@ -7,6 +7,8 @@ import type { Investment } from './types/api'
 vi.mock('./lib/api', () => ({
   getCategories: vi.fn(),
   getInvestments: vi.fn(),
+  getInvestment: vi.fn(),
+  getInvestmentCover: vi.fn(),
   getRecommendations: vi.fn(),
   getLessons: vi.fn(),
   getLessonProgress: vi.fn(),
@@ -25,6 +27,12 @@ const investment: Investment = {
   category_id: null,
   published: true,
   disclaimer: 'No garantiza rendimientos.',
+  how_it_works: null,
+  pros: [],
+  cons: [],
+  liquidity: null,
+  regulator: null,
+  lesson_slug: null,
 }
 
 describe('App', () => {

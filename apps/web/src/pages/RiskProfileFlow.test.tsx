@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { LessonsPage } from './LessonsPage'
+import { LessonDetailPage } from './LessonDetailPage'
 import {
   completeLesson,
   getLessonProgress,
@@ -31,8 +31,35 @@ vi.mock('../hooks/useAuth', () => ({
 }))
 
 const lessons: Lesson[] = [
-  { id: 'l1', title: 'Qué es una inversión', slug: 'que-es', content: 'Texto', published: true },
-  { id: 'risk', title: 'Riesgo y rentabilidad', slug: 'riesgo-y-rentabilidad', content: 'Texto', published: true },
+  {
+    id: 'l1',
+    title: 'Qué es una inversión',
+    slug: 'que-es',
+    content: 'Texto',
+    published: true,
+    summary: '',
+    position: 1,
+    reading_minutes: 5,
+    quiz: [],
+  },
+  {
+    id: 'risk',
+    title: 'Riesgo y rentabilidad',
+    slug: 'riesgo-y-rentabilidad',
+    content: '## La regla\n\nA mayor rentabilidad, mayor riesgo.',
+    published: true,
+    summary: 'Resumen',
+    position: 2,
+    reading_minutes: 8,
+    quiz: [
+      {
+        question: '¿Más rentabilidad implica más riesgo?',
+        options: ['Sí', 'No'],
+        answer: 0,
+        explanation: 'Es la regla básica.',
+      },
+    ],
+  },
 ]
 
 const baseProfile: MyProfile = {
@@ -46,7 +73,17 @@ const baseProfile: MyProfile = {
   can_choose_risk_profile: false,
 }
 
-describe('Flujo lección de riesgo → perfil', () => {
+function renderLesson(slug: string) {
+  render(
+    <MemoryRouter initialEntries={[`/lecciones/${slug}`]}>
+      <Routes>
+        <Route path="/lecciones/:slug" element={<LessonDetailPage />} />
+      </Routes>
+    </MemoryRouter>,
+  )
+}
+
+describe('Lección de riesgo → quiz → perfil', () => {
   beforeEach(() => {
     vi.mocked(getLessons).mockResolvedValue(lessons)
     vi.mocked(getLessonProgress).mockResolvedValue([])
@@ -67,20 +104,32 @@ describe('Flujo lección de riesgo → perfil', () => {
     vi.resetAllMocks()
   })
 
-  it('habilita y guarda el perfil al completar la lección de riesgo', async () => {
-    render(
-      <MemoryRouter>
-        <LessonsPage />
-      </MemoryRouter>,
-    )
+  it('muestra el contenido en Markdown y bloquea completar sin aprobar el quiz', async () => {
+    renderLesson('riesgo-y-rentabilidad')
+
+    expect(await screen.findByRole('heading', { name: 'La regla' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Marcar completada' })).toBeDisabled()
+
+    fireEvent.click(screen.getByLabelText('No'))
+    fireEvent.click(screen.getByRole('button', { name: 'Comprobar respuestas' }))
+
+    expect(await screen.findByText(/Incorrecto/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Marcar completada' })).toBeDisabled()
+    expect(completeLesson).not.toHaveBeenCalled()
+  })
+
+  it('habilita y guarda el perfil tras aprobar el quiz y completar la lección', async () => {
+    renderLesson('riesgo-y-rentabilidad')
 
     expect(
       await screen.findByText('Al completarla podrás definir tu perfil de riesgo.'),
     ).toBeInTheDocument()
-    expect(screen.queryByRole('radio')).not.toBeInTheDocument()
 
-    const buttons = await screen.findAllByRole('button', { name: 'Marcar completada' })
-    fireEvent.click(buttons[1])
+    fireEvent.click(screen.getByLabelText('Sí'))
+    fireEvent.click(screen.getByRole('button', { name: 'Comprobar respuestas' }))
+    expect(await screen.findByRole('status')).toHaveTextContent('¡Muy bien!')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Marcar completada' }))
 
     fireEvent.click(await screen.findByLabelText(/Agresivo/))
     fireEvent.click(screen.getByRole('button', { name: 'Guardar perfil' }))

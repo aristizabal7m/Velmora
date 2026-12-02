@@ -75,6 +75,7 @@ class SupabaseInvestmentRepository(InvestmentRepository):
             self._client.table("lessons")
             .select("*")
             .eq("published", True)
+            .order("position")
             .execute()
         )
         rows = cast("list[dict[str, object]]", response.data)
